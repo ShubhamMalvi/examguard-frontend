@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://examguard-frontend-one.vercel.app/sitemap.xml
