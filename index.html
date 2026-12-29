@@ -21,10 +21,7 @@
 
     <meta name="robots" content="index, follow" />
 
-    <meta
-      name="googlebot"
-      content="index, follow"
-    />
+    <meta name="googlebot" content="index, follow" />
 
     <meta name="theme-color" content="#ffffff" />
 
@@ -43,7 +40,7 @@
       href="/sitemap.xml"
     />
 
-    <!-- Open Graph SEO -->
+    <!-- Open Graph -->
     <meta
       property="og:title"
       content="ExamGuard | Online Examination Management &amp; Proctoring Platform"
@@ -61,16 +58,10 @@
       content="https://examguard-frontend-one.vercel.app/"
     />
 
-    <meta
-      property="og:site_name"
-      content="ExamGuard"
-    />
+    <meta property="og:site_name" content="ExamGuard" />
 
-    <!-- Twitter SEO -->
-    <meta
-      name="twitter:card"
-      content="summary"
-    />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
 
     <meta
       name="twitter:title"
@@ -87,6 +78,33 @@
       name="google-site-verification"
       content="hpgF8uB_T7fVnUv9xiHut-6xZdP4m1EAQ0f78uzz4nU"
     />
+
+    <!-- Structured Data: Organization and Website -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://examguard-frontend-one.vercel.app/#organization",
+            "name": "ExamGuard",
+            "url": "https://examguard-frontend-one.vercel.app/",
+            "description": "ExamGuard is an online examination management platform for educational institutions, supporting examination organization, question management, results management, and online exam monitoring."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://examguard-frontend-one.vercel.app/#website",
+            "url": "https://examguard-frontend-one.vercel.app/",
+            "name": "ExamGuard",
+            "description": "Online examination management and proctoring platform.",
+            "publisher": {
+              "@id": "https://examguard-frontend-one.vercel.app/#organization"
+            },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
