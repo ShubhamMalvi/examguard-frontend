@@ -115,6 +115,44 @@ const benefits = [
   "Review examination results through a centralized system.",
 ];
 
+const faqs = [
+  {
+    question: "What is ExamGuard?",
+    answer:
+      "ExamGuard is an online examination management platform that helps educational institutions organize examinations, manage subjects and questions, assign exams to students, and review examination results.",
+  },
+  {
+    question: "How does ExamGuard help manage online examinations?",
+    answer:
+      "ExamGuard brings examination-related activities together in one platform, including user management, subject management, question management, exam assignments, examination sessions, and results management.",
+  },
+  {
+    question: "Can teachers create and manage online examinations?",
+    answer:
+      "ExamGuard provides examination management capabilities for authorized administrators and teachers to organize questions, subjects, examinations, and student assignments.",
+  },
+  {
+    question: "Does ExamGuard support webcam monitoring?",
+    answer:
+      "Yes. ExamGuard supports webcam-based monitoring during examinations when the feature is enabled. Webcam access requires the participant's permission.",
+  },
+  {
+    question: "Does ExamGuard support screen sharing and recording?",
+    answer:
+      "Yes. Supported examination sessions can use screen sharing and screen recording features when enabled. Screen sharing requires the participant's permission.",
+  },
+  {
+    question: "Can examination results be reviewed?",
+    answer:
+      "Yes. ExamGuard includes centralized results management capabilities to help authorized users access and review examination results.",
+  },
+  {
+    question: "Who can use ExamGuard?",
+    answer:
+      "ExamGuard is designed for educational institutions, authorized administrators, teachers, and students who participate in online examinations.",
+  },
+];
+
 function HomePage() {
   return (
     <Box sx={{ minHeight: "100vh", backgroundColor: "#f8faff" }}>
@@ -265,10 +303,7 @@ function HomePage() {
                 </Button>
               </Stack>
 
-              <Typography
-                variant="body2"
-                sx={{ color: "#64748b", pt: 1 }}
-              >
+              <Typography variant="body2" sx={{ color: "#64748b", pt: 1 }}>
                 Examination management and online proctoring in one platform.
               </Typography>
             </Stack>
@@ -402,8 +437,7 @@ function HomePage() {
                     transition: "all 0.25s ease",
                     "&:hover": {
                       transform: "translateY(-5px)",
-                      boxShadow:
-                        "0 12px 30px rgba(23, 70, 162, 0.10)",
+                      boxShadow: "0 12px 30px rgba(23, 70, 162, 0.10)",
                       borderColor: "#b8cdf7",
                     },
                   }}
@@ -554,17 +588,11 @@ function HomePage() {
                       </Box>
 
                       <Box>
-                        <Typography
-                          variant="h6"
-                          sx={{ fontWeight: 700 }}
-                        >
+                        <Typography variant="h6" sx={{ fontWeight: 700 }}>
                           Webcam Monitoring
                         </Typography>
 
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                        >
+                        <Typography variant="body2" color="text.secondary">
                           Webcam-based examination monitoring when enabled
                           and consented to.
                         </Typography>
@@ -603,17 +631,11 @@ function HomePage() {
                       </Box>
 
                       <Box>
-                        <Typography
-                          variant="h6"
-                          sx={{ fontWeight: 700 }}
-                        >
+                        <Typography variant="h6" sx={{ fontWeight: 700 }}>
                           Screen Sharing and Recording
                         </Typography>
 
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                        >
+                        <Typography variant="body2" color="text.secondary">
                           Screen-sharing and recording capabilities for
                           supported examination sessions.
                         </Typography>
@@ -652,17 +674,11 @@ function HomePage() {
                       </Box>
 
                       <Box>
-                        <Typography
-                          variant="h6"
-                          sx={{ fontWeight: 700 }}
-                        >
+                        <Typography variant="h6" sx={{ fontWeight: 700 }}>
                           Proctoring Review
                         </Typography>
 
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                        >
+                        <Typography variant="body2" color="text.secondary">
                           Review available examination monitoring
                           information through the platform.
                         </Typography>
@@ -934,6 +950,94 @@ function HomePage() {
           </Container>
         </Box>
 
+        {/* Frequently Asked Questions */}
+        <Box
+          component="section"
+          id="faq"
+          aria-labelledby="faq-heading"
+          sx={{
+            py: { xs: 8, md: 11 },
+            backgroundColor: "#f8faff",
+          }}
+        >
+          <Container maxWidth="md">
+            <Stack spacing={2} sx={{ textAlign: "center", mb: 6 }}>
+              <Typography
+                variant="overline"
+                sx={{
+                  color: "#1746a2",
+                  fontWeight: 800,
+                  letterSpacing: 2,
+                }}
+              >
+                FREQUENTLY ASKED QUESTIONS
+              </Typography>
+
+              <Typography
+                id="faq-heading"
+                component="h2"
+                variant="h3"
+                sx={{
+                  color: "#14213d",
+                  fontWeight: 800,
+                  fontSize: { xs: "2rem", md: "2.7rem" },
+                }}
+              >
+                Common Questions About ExamGuard
+              </Typography>
+
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "#64748b",
+                  lineHeight: 1.8,
+                }}
+              >
+                Find answers to common questions about ExamGuard's online
+                examination management and proctoring capabilities.
+              </Typography>
+            </Stack>
+
+            <Stack spacing={2}>
+              {faqs.map((faq, index) => (
+                <Card
+                  key={faq.question}
+                  elevation={0}
+                  sx={{
+                    border: "1px solid #e5eaf3",
+                    borderRadius: 3,
+                  }}
+                >
+                  <CardContent sx={{ p: { xs: 2.5, sm: 3 } }}>
+                    <Typography
+                      component="h3"
+                      variant="h6"
+                      sx={{
+                        color: "#14213d",
+                        fontWeight: 700,
+                        mb: 1.5,
+                        fontSize: { xs: "1rem", sm: "1.15rem" },
+                      }}
+                    >
+                      {index + 1}. {faq.question}
+                    </Typography>
+
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        color: "#64748b",
+                        lineHeight: 1.8,
+                      }}
+                    >
+                      {faq.answer}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              ))}
+            </Stack>
+          </Container>
+        </Box>
+
         {/* Call to Action */}
         <Box
           component="section"
@@ -1022,7 +1126,9 @@ function HomePage() {
                 lineHeight: 1.8,
               }}
             >
-              Online examination management and proctoring platform.
+              ExamGuard is an online examination management platform
+              for organizing exams, managing questions, reviewing results,
+              and supporting online exam monitoring.
             </Typography>
 
             <Typography
