@@ -1131,6 +1131,31 @@ function HomePage() {
               and supporting online exam monitoring.
             </Typography>
 
+            {/* Contact Email */}
+            <Typography
+              variant="body2"
+              sx={{
+                color: "#cbd5e1",
+                pt: 1,
+              }}
+            >
+              Contact Us:{" "}
+              <Box
+                component="a"
+                href="mailto:shubhammalvi002@gmail.com"
+                sx={{
+                  color: "#93c5fd",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                  "&:hover": {
+                    textDecoration: "underline",
+                  },
+                }}
+              >
+                shubhammalvi002@gmail.com
+              </Box>
+            </Typography>
+
             <Typography
               variant="body2"
               sx={{
