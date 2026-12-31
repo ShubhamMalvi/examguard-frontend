@@ -1,6 +1,5 @@
-
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 import {
@@ -51,7 +50,6 @@ export default function LoginPage() {
 
     try {
       await login(username.trim(), password);
-
       navigate("/dashboard", { replace: true });
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
@@ -208,7 +206,9 @@ export default function LoginPage() {
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton
-                          onClick={() => setShowPassword((previous) => !previous)}
+                          onClick={() =>
+                            setShowPassword((previous) => !previous)
+                          }
                           edge="end"
                           aria-label={
                             showPassword ? "Hide password" : "Show password"
@@ -251,9 +251,18 @@ export default function LoginPage() {
                 />
 
                 <Typography
+                  component={Link}
+                  to="/forgot-password"
                   variant="body2"
                   color="primary"
-                  sx={{ fontWeight: 600 }}
+                  sx={{
+                    fontWeight: 600,
+                    textDecoration: "none",
+                    cursor: "pointer",
+                    "&:hover": {
+                      textDecoration: "underline",
+                    },
+                  }}
                 >
                   Forgot password?
                 </Typography>

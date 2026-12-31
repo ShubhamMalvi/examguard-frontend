@@ -1,4 +1,3 @@
-
 import api from "./api";
 
 export interface LoginRequest {
@@ -37,4 +36,20 @@ export const refreshAccessToken = async (): Promise<LoginResponse> => {
 
 export const logout = async (): Promise<void> => {
   await api.post("/auth/logout");
+};
+
+export const requestPasswordReset = async (
+  email: string
+): Promise<void> => {
+  await api.post("/auth/password/forgot", { email });
+};
+
+export const resetPassword = async (
+  token: string,
+  newPassword: string
+): Promise<void> => {
+  await api.post("/auth/password/reset", {
+    token,
+    newPassword,
+  });
 };

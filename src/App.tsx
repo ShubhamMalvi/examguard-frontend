@@ -1,10 +1,12 @@
-
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 
 import HomePage from "./features/home/HomePage";
 import LoginPage from "./features/auth/LoginPage";
+import ForgotPasswordPage from "./features/auth/ForgotPasswordPage";
+import ResetPasswordPage from "./features/auth/ResetPasswordPage";
+
 import DashboardPage from "./features/dashboard/DashboardPage";
 import InstitutionsPage from "./features/institutions/InstitutionsPage";
 import UsersPage from "./features/users/UsersPage";
@@ -26,6 +28,14 @@ function App() {
           {/* Public pages */}
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/forgot-password"
+            element={<ForgotPasswordPage />}
+          />
+          <Route
+            path="/reset-password"
+            element={<ResetPasswordPage />}
+          />
 
           {/* Protected pages */}
           <Route element={<ProtectedRoute />}>
