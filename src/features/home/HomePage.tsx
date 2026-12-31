@@ -201,6 +201,41 @@ const cardHover = {
   },
 };
 
+function SectionTitle({
+  label,
+  title,
+  description,
+}: {
+  label: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <Stack
+      spacing={2}
+      style={{ alignItems: "center" }}
+      sx={{ textAlign: "center", mb: 7 }}
+    >
+      <Typography sx={eyebrow}>{label}</Typography>
+      <Typography component="h2" sx={sectionHeading}>
+        {title}
+      </Typography>
+      {description && (
+        <Typography
+          sx={{
+            color: muted,
+            maxWidth: 680,
+            lineHeight: 1.9,
+            fontSize: { xs: ".95rem", md: "1.02rem" },
+          }}
+        >
+          {description}
+        </Typography>
+      )}
+    </Stack>
+  );
+}
+
 function HomePage() {
   return (
     <Box
@@ -208,11 +243,10 @@ function HomePage() {
       sx={{
         minHeight: "100vh",
         backgroundColor: "#ffffff",
-        overflow: "hidden",
         color: navy,
+        overflow: "hidden",
         "& *": { boxSizing: "border-box" },
-        scrollBehavior: "smooth",
-        "& a": { scrollMarginTop: "100px" },
+        "& section[id]": { scrollMarginTop: "95px" },
       }}
     >
       {/* NAVIGATION */}
@@ -220,7 +254,7 @@ function HomePage() {
         position="sticky"
         elevation={0}
         sx={{
-          backgroundColor: "rgba(255,255,255,.92)",
+          backgroundColor: "rgba(255,255,255,.93)",
           backdropFilter: "blur(20px)",
           color: navy,
           borderBottom: "1px solid #e8edf5",
@@ -237,9 +271,9 @@ function HomePage() {
             <Stack direction="row" spacing={1.3} style={{ alignItems: "center" }}>
               <Box
                 sx={{
-                  width: 43,
-                  height: 43,
-                  borderRadius: 2.5,
+                  width: 44,
+                  height: 44,
+                  borderRadius: "14px",
                   background: "linear-gradient(135deg,#2563eb,#173e80)",
                   display: "grid",
                   placeItems: "center",
@@ -266,7 +300,7 @@ function HomePage() {
 
             <Stack
               direction="row"
-              spacing={{ xs: 1.5, md: 3.5 }}
+              spacing={{ xs: 1.5, md: 4 }}
               style={{ alignItems: "center" }}
             >
               {[
@@ -283,7 +317,7 @@ function HomePage() {
                     color: muted,
                     textDecoration: "none",
                     fontSize: ".9rem",
-                    fontWeight: 700,
+                    fontWeight: 750,
                     transition: ".2s",
                     "&:hover": { color: primary },
                   }}
@@ -298,10 +332,10 @@ function HomePage() {
                 variant="contained"
                 endIcon={<ArrowForwardRoundedIcon />}
                 sx={{
-                  borderRadius: 2.5,
+                  borderRadius: "12px",
                   px: { xs: 2, md: 3 },
                   py: 1.2,
-                  fontWeight: 800,
+                  fontWeight: 850,
                   textTransform: "none",
                   background: "linear-gradient(135deg,#2563eb,#1746a2)",
                   boxShadow: "0 6px 18px rgba(37,99,235,.22)",
@@ -325,7 +359,7 @@ function HomePage() {
           sx={{
             position: "relative",
             background:
-              "radial-gradient(ellipse at 80% 15%,rgba(59,130,246,.18),transparent 35%),radial-gradient(ellipse at 10% 90%,rgba(96,165,250,.12),transparent 35%),linear-gradient(135deg,#f8fbff 0%,#edf4ff 55%,#ffffff 100%)",
+              "radial-gradient(ellipse at 80% 15%,rgba(59,130,246,.20),transparent 35%),radial-gradient(ellipse at 10% 90%,rgba(96,165,250,.13),transparent 35%),linear-gradient(135deg,#f5f9ff 0%,#eaf2ff 55%,#ffffff 100%)",
             py: { xs: 8, md: 13 },
             overflow: "hidden",
           }}
@@ -333,11 +367,11 @@ function HomePage() {
           <Box
             sx={{
               position: "absolute",
-              width: 420,
-              height: 420,
+              width: 440,
+              height: 440,
               borderRadius: "50%",
-              border: "1px solid rgba(37,99,235,.08)",
-              top: -220,
+              border: "1px solid rgba(37,99,235,.09)",
+              top: -230,
               right: -100,
             }}
           />
@@ -348,14 +382,18 @@ function HomePage() {
               width: 300,
               height: 300,
               borderRadius: "50%",
-              border: "1px solid rgba(37,99,235,.08)",
+              border: "1px solid rgba(37,99,235,.09)",
               bottom: -180,
               left: "35%",
             }}
           />
 
           <Container maxWidth="lg" sx={{ position: "relative" }}>
-            <Grid container spacing={{ xs: 6, md: 7 }} style={{ alignItems: "center" }}>
+            <Grid
+              container
+              spacing={{ xs: 6, md: 7 }}
+              style={{ alignItems: "center" }}
+            >
               <Grid size={{ xs: 12, md: 6 }}>
                 <Stack spacing={3}>
                   <Box
@@ -367,7 +405,7 @@ function HomePage() {
                       border: "1px solid #bfdbfe",
                       borderRadius: 20,
                       px: 2,
-                      py: 0.9,
+                      py: 1,
                       width: "fit-content",
                     }}
                   >
@@ -417,7 +455,7 @@ function HomePage() {
                   >
                     Organize examinations, manage questions and users, provide
                     student exam access, review results, and support online
-                    exam monitoring â€” all in one platform.
+                    exam monitoring — all in one platform.
                   </Typography>
 
                   <Stack
@@ -433,7 +471,7 @@ function HomePage() {
                       sx={{
                         px: 4,
                         py: 1.7,
-                        borderRadius: 2.5,
+                        borderRadius: "13px",
                         textTransform: "none",
                         fontWeight: 850,
                         background: "linear-gradient(135deg,#2563eb,#1746a2)",
@@ -455,7 +493,7 @@ function HomePage() {
                       sx={{
                         px: 3.5,
                         py: 1.7,
-                        borderRadius: 2.5,
+                        borderRadius: "13px",
                         textTransform: "none",
                         fontWeight: 800,
                         borderColor: "#cbd5e1",
@@ -471,11 +509,7 @@ function HomePage() {
                     </Button>
                   </Stack>
 
-                  <Stack
-                    direction="row"
-                    spacing={1}
-                    style={{ alignItems: "center" }}
-                  >
+                  <Stack direction="row" spacing={1} style={{ alignItems: "center" }}>
                     <CheckCircleRoundedIcon
                       sx={{ color: "#16a34a", fontSize: 20 }}
                     />
@@ -500,6 +534,7 @@ function HomePage() {
                     background:
                       "linear-gradient(145deg,#dbeafe,#eff6ff,#dbeafe)",
                     border: "1px solid #dbeafe",
+                    boxShadow: "0 30px 70px rgba(37,99,235,.10)",
                   }}
                 >
                   <Card
@@ -508,7 +543,7 @@ function HomePage() {
                       borderRadius: 4,
                       overflow: "hidden",
                       border: "1px solid #dbe5f4",
-                      boxShadow: "0 30px 70px rgba(15,40,85,.17)",
+                      boxShadow: "0 25px 60px rgba(15,40,85,.15)",
                     }}
                   >
                     <Box
@@ -525,8 +560,8 @@ function HomePage() {
                       <Stack direction="row" spacing={1.2} style={{ alignItems: "center" }}>
                         <Box
                           sx={{
-                            width: 34,
-                            height: 34,
+                            width: 36,
+                            height: 36,
                             borderRadius: 2,
                             background: "linear-gradient(135deg,#2563eb,#173e80)",
                             display: "grid",
@@ -536,6 +571,7 @@ function HomePage() {
                         >
                           <SecurityRoundedIcon sx={{ fontSize: 19 }} />
                         </Box>
+
                         <Box>
                           <Typography
                             sx={{
@@ -546,9 +582,7 @@ function HomePage() {
                           >
                             ExamGuard
                           </Typography>
-                          <Typography
-                            sx={{ color: muted, fontSize: ".67rem" }}
-                          >
+                          <Typography sx={{ color: muted, fontSize: ".67rem" }}>
                             EXAMINATION PORTAL
                           </Typography>
                         </Box>
@@ -567,9 +601,7 @@ function HomePage() {
                         }}
                       >
                         <LockRoundedIcon sx={{ fontSize: 13 }} />
-                        <Typography
-                          sx={{ fontSize: ".68rem", fontWeight: 800 }}
-                        >
+                        <Typography sx={{ fontSize: ".68rem", fontWeight: 800 }}>
                           SECURE
                         </Typography>
                       </Box>
@@ -596,9 +628,7 @@ function HomePage() {
                           >
                             Dashboard Overview
                           </Typography>
-                          <Typography
-                            sx={{ color: muted, fontSize: ".8rem" }}
-                          >
+                          <Typography sx={{ color: muted, fontSize: ".8rem" }}>
                             Your examination workspace
                           </Typography>
                         </Box>
@@ -646,6 +676,11 @@ function HomePage() {
                                 border: "1px solid #e7edf5",
                                 borderRadius: 3,
                                 backgroundColor: "#ffffff",
+                                transition: ".25s",
+                                "&:hover": {
+                                  transform: "translateY(-3px)",
+                                  boxShadow: "0 8px 20px rgba(15,40,85,.08)",
+                                },
                               }}
                             >
                               <CardContent
@@ -656,8 +691,8 @@ function HomePage() {
                               >
                                 <Box
                                   sx={{
-                                    width: 37,
-                                    height: 37,
+                                    width: 38,
+                                    height: 38,
                                     borderRadius: 2,
                                     backgroundColor: item.bg,
                                     color: item.color,
@@ -705,9 +740,7 @@ function HomePage() {
                           direction="row"
                           style={{ justifyContent: "space-between", alignItems: "center" }}
                         >
-                          <Typography
-                            sx={{ fontWeight: 850, color: navy }}
-                          >
+                          <Typography sx={{ fontWeight: 850, color: navy }}>
                             Platform Capabilities
                           </Typography>
                           <TrendingUpRoundedIcon sx={{ color: primary }} />
@@ -788,14 +821,10 @@ function HomePage() {
                       <VerifiedUserRoundedIcon />
                     </Box>
                     <Box>
-                      <Typography
-                        sx={{ fontWeight: 850, fontSize: ".8rem" }}
-                      >
+                      <Typography sx={{ fontWeight: 850, fontSize: ".8rem" }}>
                         Exam Management
                       </Typography>
-                      <Typography
-                        sx={{ color: muted, fontSize: ".68rem" }}
-                      >
+                      <Typography sx={{ color: muted, fontSize: ".68rem" }}>
                         One centralized platform
                       </Typography>
                     </Box>
@@ -835,7 +864,7 @@ function HomePage() {
                     <Stack
                       direction="row"
                       spacing={1}
-                      style={{ alignItems: "center", justifyContent: "center" }}
+                      style={{ alignItems: "center" ,  justifyContent: "center" }}
                     >
                       <Box sx={{ color: primary, display: "flex" }}>
                         {item.icon}
@@ -860,11 +889,7 @@ function HomePage() {
         {/* ABOUT */}
         <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
           <Container maxWidth="md">
-            <Stack
-              spacing={2.5}
-              style={{ alignItems: "center" }}
-              sx={{ textAlign: "center" }}
-            >
+            <Stack spacing={2.5} style={{ alignItems: "center" }} sx={{ textAlign: "center" }}>
               <Typography sx={eyebrow}>ABOUT EXAMGUARD</Typography>
 
               <Typography component="h2" sx={sectionHeading}>
@@ -905,24 +930,11 @@ function HomePage() {
           }}
         >
           <Container maxWidth="lg">
-            <Stack
-              spacing={2}
-              style={{ alignItems: "center" }}
-              sx={{ textAlign: "center", mb: 7 }}
-            >
-              <Typography sx={eyebrow}>PLATFORM FEATURES</Typography>
-
-              <Typography component="h2" sx={sectionHeading}>
-                Everything You Need to Manage Exams
-              </Typography>
-
-              <Typography
-                sx={{ color: muted, maxWidth: 650, lineHeight: 1.9 }}
-              >
-                Explore the examination management and online monitoring
-                features available in ExamGuard.
-              </Typography>
-            </Stack>
+            <SectionTitle
+              label="PLATFORM FEATURES"
+              title="Everything You Need to Manage Exams"
+              description="Explore the examination management and online monitoring features available in ExamGuard."
+            />
 
             <Grid container spacing={3}>
               {features.map((feature, index) => (
@@ -940,14 +952,14 @@ function HomePage() {
                     <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
                       <Stack
                         direction="row"
-                        style={{ alignItems: "center", justifyContent: "space-between" }}
+                        style={{ alignItems: "center" ,  justifyContent: "space-between" }}
                         sx={{ mb: 3 }}
                       >
                         <Box
                           sx={{
                             width: 60,
                             height: 60,
-                            borderRadius: 3,
+                            borderRadius: "18px",
                             display: "grid",
                             placeItems: "center",
                             color: "white",
@@ -999,8 +1011,8 @@ function HomePage() {
                       <Box
                         sx={{
                           mt: 2.5,
-                          width: 35,
-                          height: 3,
+                          width: 40,
+                          height: 4,
                           borderRadius: 3,
                           background:
                             "linear-gradient(90deg,#2563eb,#38bdf8)",
@@ -1083,11 +1095,15 @@ function HomePage() {
                 >
                   <Stack
                     direction="row"
-                    style={{ justifyContent: "space-between", alignItems: "center" }}
+                    style={{ justifyContent: "space-between" ,  alignItems: "center" }}
                     sx={{ mb: 3 }}
                   >
                     <Typography
-                      sx={{ color: "white", fontWeight: 850, fontSize: "1.1rem" }}
+                      sx={{
+                        color: "white",
+                        fontWeight: 850,
+                        fontSize: "1.1rem",
+                      }}
                     >
                       Proctoring Capabilities
                     </Typography>
@@ -1108,9 +1124,7 @@ function HomePage() {
                           backgroundColor: "#4ade80",
                         }}
                       />
-                      <Typography
-                        sx={{ fontSize: ".72rem", fontWeight: 750 }}
-                      >
+                      <Typography sx={{ fontSize: ".72rem", fontWeight: 750 }}>
                         FEATURE OVERVIEW
                       </Typography>
                     </Box>
@@ -1148,6 +1162,7 @@ function HomePage() {
                         transition: ".25s ease",
                         "&:hover": {
                           backgroundColor: "rgba(255,255,255,.13)",
+                          transform: "translateX(4px)",
                         },
                       }}
                     >
@@ -1210,22 +1225,11 @@ function HomePage() {
           }}
         >
           <Container maxWidth="lg">
-            <Stack
-              spacing={2}
-              style={{ alignItems: "center" }}
-              sx={{ textAlign: "center", mb: 7 }}
-            >
-              <Typography sx={eyebrow}>HOW IT WORKS</Typography>
-
-              <Typography component="h2" sx={sectionHeading}>
-                A Structured Approach to Online Examinations
-              </Typography>
-
-              <Typography sx={{ color: muted, maxWidth: 650, lineHeight: 1.9 }}>
-                From examination preparation to student participation and
-                results review, bring every important step together.
-              </Typography>
-            </Stack>
+            <SectionTitle
+              label="HOW IT WORKS"
+              title="A Structured Approach to Online Examinations"
+              description="From examination preparation to student participation and results review, bring every important step together."
+            />
 
             <Grid container spacing={3}>
               {steps.map((step, index) => (
@@ -1253,7 +1257,7 @@ function HomePage() {
                             height: 60,
                             display: "grid",
                             placeItems: "center",
-                            borderRadius: 3,
+                            borderRadius: "18px",
                             backgroundColor: "#dbeafe",
                             color: primary,
                             "& svg": { fontSize: 31 },
@@ -1286,7 +1290,11 @@ function HomePage() {
                       </Typography>
 
                       <Typography
-                        sx={{ color: muted, lineHeight: 1.9, fontSize: ".92rem" }}
+                        sx={{
+                          color: muted,
+                          lineHeight: 1.9,
+                          fontSize: ".92rem",
+                        }}
                       >
                         {step.description}
                       </Typography>
@@ -1301,7 +1309,7 @@ function HomePage() {
                             letterSpacing: 1,
                           }}
                         >
-                          NEXT STEP â†’
+                          NEXT STEP →
                         </Typography>
                       )}
                     </CardContent>
@@ -1315,24 +1323,11 @@ function HomePage() {
         {/* AUDIENCE */}
         <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
           <Container maxWidth="lg">
-            <Stack
-              spacing={2}
-              style={{ alignItems: "center" }}
-              sx={{ textAlign: "center", mb: 7 }}
-            >
-              <Typography sx={eyebrow}>WHO CAN USE EXAMGUARD?</Typography>
-
-              <Typography component="h2" sx={sectionHeading}>
-                Designed for Examination Participants
-              </Typography>
-
-              <Typography
-                sx={{ color: muted, maxWidth: 650, lineHeight: 1.9 }}
-              >
-                ExamGuard brings together the people and activities involved
-                in organizing and taking online examinations.
-              </Typography>
-            </Stack>
+            <SectionTitle
+              label="WHO CAN USE EXAMGUARD?"
+              title="Designed for Examination Participants"
+              description="ExamGuard brings together the people and activities involved in organizing and taking online examinations."
+            />
 
             <Grid container spacing={3}>
               {audiences.map((item) => (
@@ -1354,7 +1349,7 @@ function HomePage() {
                           height: 64,
                           display: "grid",
                           placeItems: "center",
-                          borderRadius: 3,
+                          borderRadius: "18px",
                           background:
                             "linear-gradient(135deg,#dbeafe,#eff6ff)",
                           color: primary,
@@ -1438,9 +1433,7 @@ function HomePage() {
                       sx={{ color: "#93c5fd", fontSize: 32 }}
                     />
                     <Box>
-                      <Typography
-                        sx={{ color: "#ffffff", fontWeight: 850 }}
-                      >
+                      <Typography sx={{ color: "#ffffff", fontWeight: 850 }}>
                         One Connected Platform
                       </Typography>
                       <Typography
@@ -1477,17 +1470,16 @@ function HomePage() {
                         <CheckCircleRoundedIcon sx={{ fontSize: 20 }} />
                       </Box>
 
-                      <Box sx={{ pt: 0.5 }}>
-                        <Typography
-                          sx={{
-                            color: "#f1f5f9",
-                            lineHeight: 1.8,
-                            fontWeight: 650,
-                          }}
-                        >
-                          {benefit}
-                        </Typography>
-                      </Box>
+                      <Typography
+                        sx={{
+                          color: "#f1f5f9",
+                          lineHeight: 1.8,
+                          fontWeight: 650,
+                          pt: 0.5,
+                        }}
+                      >
+                        {benefit}
+                      </Typography>
                     </Stack>
                   ))}
                 </Stack>
@@ -1506,24 +1498,11 @@ function HomePage() {
           }}
         >
           <Container maxWidth="md">
-            <Stack
-              spacing={2}
-              style={{ alignItems: "center" }}
-              sx={{ textAlign: "center", mb: 6 }}
-            >
-              <Typography sx={eyebrow}>
-                FREQUENTLY ASKED QUESTIONS
-              </Typography>
-
-              <Typography component="h2" sx={sectionHeading}>
-                Common Questions About ExamGuard
-              </Typography>
-
-              <Typography sx={{ color: muted, lineHeight: 1.9 }}>
-                Find answers to common questions about ExamGuard's online
-                examination management and proctoring capabilities.
-              </Typography>
-            </Stack>
+            <SectionTitle
+              label="FREQUENTLY ASKED QUESTIONS"
+              title="Common Questions About ExamGuard"
+              description="Find answers to common questions about ExamGuard's online examination management and proctoring capabilities."
+            />
 
             {faqs.map((faq, index) => (
               <Accordion
@@ -1547,10 +1526,7 @@ function HomePage() {
                 <AccordionSummary
                   expandIcon={
                     <ExpandMoreRoundedIcon
-                      sx={{
-                        color: primary,
-                        fontSize: 25,
-                      }}
+                      sx={{ color: primary, fontSize: 25 }}
                     />
                   }
                   sx={{ px: 3, py: 1.3 }}
@@ -1612,11 +1588,7 @@ function HomePage() {
           />
 
           <Container maxWidth="md" sx={{ position: "relative" }}>
-            <Stack
-              spacing={3}
-              style={{ alignItems: "center" }}
-              sx={{ textAlign: "center" }}
-            >
+            <Stack spacing={3} style={{ alignItems: "center" }} sx={{ textAlign: "center" }}>
               <Box
                 sx={{
                   display: "inline-flex",
@@ -1676,7 +1648,7 @@ function HomePage() {
                   mt: 1,
                   px: 4,
                   py: 1.7,
-                  borderRadius: 2.5,
+                  borderRadius: "13px",
                   backgroundColor: "#ffffff",
                   color: "#1746a2",
                   fontWeight: 900,
@@ -1822,14 +1794,14 @@ function HomePage() {
 
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            style={{ justifyContent: "space-between", alignItems: "center" }}
+            style={{ justifyContent: "space-between" ,  alignItems: "center" }}
             spacing={1.5}
           >
             <Typography
               variant="body2"
               sx={{ color: "#94a3b8", textAlign: "center" }}
             >
-              Â© {new Date().getFullYear()} ExamGuard. All rights reserved.
+              © {new Date().getFullYear()} ExamGuard. All rights reserved.
             </Typography>
 
             <Typography
@@ -1850,6 +1822,9 @@ function HomePage() {
 }
 
 export default HomePage;
+
+
+
 
 
 
