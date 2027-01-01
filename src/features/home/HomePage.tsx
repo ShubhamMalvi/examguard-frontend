@@ -208,7 +208,7 @@ export default function HomePage() {
           backdropFilter: "blur(12px)",
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <Toolbar
             disableGutters
             sx={{
@@ -326,7 +326,7 @@ export default function HomePage() {
           }}
         />
 
-        <Container maxWidth="lg" sx={{ position: "relative" }}>
+        <Container maxWidth={false} sx={{ position: "relative" }}>
           <Grid container spacing={7} style={{ alignItems: "center" }}>
             <Grid size={{ xs: 12, md: 6 }}>
               <Box sx={{ maxWidth: 600 }}>
@@ -641,7 +641,7 @@ export default function HomePage() {
 
       {/* Platform highlights */}
       <Box sx={{ py: 4, borderBottom: "1px solid #edf1f7" }}>
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <Grid container spacing={3}>
             {[
               ["01", "Examination Management"],
@@ -683,7 +683,7 @@ export default function HomePage() {
 
       {/* Features */}
       <Box id="features" sx={{ py: { xs: 8, md: 11 }, scrollMarginTop: 90 }}>
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <SectionHeading
             eyebrow="What ExamGuard Offers"
             title="Everything You Need to Manage Online Examinations"
@@ -761,7 +761,7 @@ export default function HomePage() {
           scrollMarginTop: 90,
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <Grid container spacing={7} style={{ alignItems: "center" }}>
             <Grid size={{ xs: 12, md: 6 }}>
               <SectionHeading
@@ -936,7 +936,7 @@ export default function HomePage() {
         id="how-it-works"
         sx={{ py: { xs: 8, md: 11 }, scrollMarginTop: 90 }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <SectionHeading
             eyebrow="How It Works"
             title="A Simple Examination Workflow"
@@ -1007,7 +1007,7 @@ export default function HomePage() {
 
       {/* Audience */}
       <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: "#f8faff" }}>
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <SectionHeading
             eyebrow="Who Can Use ExamGuard"
             title="Built Around the Examination Experience"
@@ -1066,7 +1066,7 @@ export default function HomePage() {
 
       {/* Proctoring information */}
       <Box sx={{ py: { xs: 8, md: 10 } }}>
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <Box
             sx={{
               p: { xs: 3, md: 5 },
@@ -1183,7 +1183,7 @@ export default function HomePage() {
           textAlign: "center",
         }}
       >
-        <Container maxWidth="md">
+        <Container maxWidth={false}>
           <Typography
             sx={{
               color: "#93c5fd",
@@ -1258,7 +1258,7 @@ export default function HomePage() {
           scrollMarginTop: 90,
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth={false}>
           <Grid container spacing={5} sx={{ mb: 5 }}>
             <Grid size={{ xs: 12, md: 5 }}>
               <Stack direction="row" spacing={1.2} style={{ alignItems: "center" }} sx={{ mb: 2 }}>
