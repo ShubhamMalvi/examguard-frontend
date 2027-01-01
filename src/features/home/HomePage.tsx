@@ -1,8 +1,5 @@
 ﻿
 import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
   AppBar,
   Box,
   Button,
@@ -17,95 +14,93 @@ import {
 } from "@mui/material";
 
 import SecurityRoundedIcon from "@mui/icons-material/SecurityRounded";
-import AssessmentRoundedIcon from "@mui/icons-material/AssessmentRounded";
 import QuizRoundedIcon from "@mui/icons-material/QuizRounded";
-import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
-import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
-import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
+import AssessmentRoundedIcon from "@mui/icons-material/AssessmentRounded";
 import VideocamRoundedIcon from "@mui/icons-material/VideocamRounded";
 import ScreenShareRoundedIcon from "@mui/icons-material/ScreenShareRounded";
-import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
+import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
+import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded";
 import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
-import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
-import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
-import PlayCircleOutlineRoundedIcon from "@mui/icons-material/PlayCircleOutlineRounded";
+import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
 import VerifiedUserRoundedIcon from "@mui/icons-material/VerifiedUserRounded";
-import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
-import LockRoundedIcon from "@mui/icons-material/LockRounded";
+
 import { Link } from "react-router-dom";
 
 const primary = "#2563eb";
 const navy = "#101c35";
 const muted = "#64748b";
+const lightBlue = "#eff6ff";
 
 const features = [
   {
-    icon: <SecurityRoundedIcon />,
-    title: "Secure Exam Access",
-    description:
-      "Provide authorized students with access to their assigned online examinations through a controlled examination process.",
-    tag: "ACCESS CONTROL",
-  },
-  {
     icon: <QuizRoundedIcon />,
-    title: "Question and Subject Management",
+    title: "Question & Subject Management",
     description:
-      "Organize subjects and maintain question collections to prepare and manage online examinations more efficiently.",
-    tag: "QUESTION BANK",
+      "Organize subjects and maintain a structured question bank to support examination preparation.",
   },
   {
     icon: <AssignmentRoundedIcon />,
     title: "Examination Management",
     description:
-      "Create and organize examinations, manage exam assignments, and coordinate examination activities from one platform.",
-    tag: "EXAM CONTROL",
+      "Create and manage examinations, configure exam settings, and organize student assessments.",
+  },
+  {
+    icon: <SecurityRoundedIcon />,
+    title: "Secure Exam Access",
+    description:
+      "Provide students with controlled access to their assigned examinations.",
   },
   {
     icon: <AssessmentRoundedIcon />,
     title: "Results Management",
     description:
-      "Access examination results and review student performance through a centralized results management system.",
-    tag: "PERFORMANCE",
+      "Review examination results and make assessment information easier to manage.",
   },
   {
     icon: <VideocamRoundedIcon />,
     title: "Webcam Monitoring",
     description:
-      "Use webcam-based proctoring features during examinations where webcam monitoring is enabled and consented to.",
-    tag: "WEBCAM",
+      "Support webcam monitoring for examinations where this feature is enabled and consented to.",
   },
   {
     icon: <ScreenShareRoundedIcon />,
-    title: "Screen Monitoring and Recording",
+    title: "Screen Monitoring",
     description:
-      "Support online exam monitoring with screen-sharing and recording features when enabled for an examination.",
-    tag: "SCREEN SECURITY",
+      "Support screen sharing and recording for compatible examinations with participant permission.",
   },
+];
+
+const benefits = [
+  "Manage examination activities from one platform.",
+  "Organize subjects, questions, and examinations.",
+  "Provide students with a dedicated examination experience.",
+  "Review results and monitor examination activity.",
+  "Use supported proctoring features with appropriate consent.",
 ];
 
 const steps = [
   {
     number: "01",
-    title: "Organize Your Examination",
+    title: "Organize",
     description:
-      "Set up subjects, questions, users, and examinations in one centralized platform.",
-    icon: <DashboardRoundedIcon />,
+      "Set up subjects, manage questions, and prepare examinations.",
+    icon: <MenuBookRoundedIcon />,
   },
   {
     number: "02",
-    title: "Give Students Exam Access",
+    title: "Conduct",
     description:
-      "Assign examinations and provide students with access to their scheduled online tests.",
+      "Give students access to their assigned online examinations.",
     icon: <AssignmentRoundedIcon />,
   },
   {
     number: "03",
-    title: "Monitor and Review",
+    title: "Review",
     description:
-      "Use available proctoring features during exams and review examination results afterward.",
+      "Review examination results and available monitoring information.",
     icon: <AssessmentRoundedIcon />,
   },
 ];
@@ -115,170 +110,130 @@ const audiences = [
     icon: <SchoolRoundedIcon />,
     title: "Educational Institutions",
     description:
-      "Organize examination activities, manage users, and coordinate online assessments.",
+      "Organize online examinations and manage assessment activities.",
   },
   {
     icon: <GroupsRoundedIcon />,
-    title: "Administrators and Teachers",
+    title: "Administrators & Teachers",
     description:
-      "Manage subjects, questions, examinations, assignments, and available results.",
+      "Manage questions, examinations, student access, and results.",
   },
   {
-    icon: <MenuBookRoundedIcon />,
+    icon: <VerifiedUserRoundedIcon />,
     title: "Students",
     description:
-      "Access assigned examinations and participate in online tests through the platform.",
+      "Access assigned examinations through a dedicated online experience.",
   },
 ];
 
-const benefits = [
-  "Manage important examination activities from one platform.",
-  "Keep subjects, questions, users, and exams organized.",
-  "Provide students with access to their assigned online tests.",
-  "Use available webcam and screen-monitoring features for supported exams.",
-  "Review examination results through a centralized system.",
-];
-
-const faqs = [
-  {
-    question: "What is ExamGuard?",
-    answer:
-      "ExamGuard is an online examination management platform that helps educational institutions organize examinations, manage subjects and questions, assign exams to students, and review examination results.",
-  },
-  {
-    question: "How does ExamGuard help manage online examinations?",
-    answer:
-      "ExamGuard brings examination-related activities together in one platform, including user management, subject management, question management, exam assignments, examination sessions, and results management.",
-  },
-  {
-    question: "Can teachers create and manage online examinations?",
-    answer:
-      "ExamGuard provides examination management capabilities for authorized administrators and teachers to organize questions, subjects, examinations, and student assignments.",
-  },
-  {
-    question: "Does ExamGuard support webcam monitoring?",
-    answer:
-      "Yes. ExamGuard supports webcam-based monitoring during examinations when the feature is enabled. Webcam access requires the participant's permission.",
-  },
-  {
-    question: "Does ExamGuard support screen sharing and recording?",
-    answer:
-      "Yes. Supported examination sessions can use screen sharing and screen recording features when enabled. Screen sharing requires the participant's permission.",
-  },
-  {
-    question: "Can examination results be reviewed?",
-    answer:
-      "Yes. ExamGuard includes centralized results management capabilities to help authorized users access and review examination results.",
-  },
-  {
-    question: "Who can use ExamGuard?",
-    answer:
-      "ExamGuard is designed for educational institutions, authorized administrators, teachers, and students who participate in online examinations.",
-  },
-];
-
-const sectionHeading = {
-  color: navy,
-  fontWeight: 900,
-  letterSpacing: "-1.5px",
-  fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" },
-  lineHeight: 1.18,
-};
-
-const eyebrow = {
-  color: primary,
-  fontWeight: 900,
-  letterSpacing: 2,
-  fontSize: "0.76rem",
-};
-
-const cardHover = {
-  transition: "all .3s ease",
-  "&:hover": {
-    transform: "translateY(-7px)",
-    borderColor: "#93c5fd",
-    boxShadow: "0 22px 45px rgba(37,99,235,.12)",
-  },
-};
-
-function SectionTitle({
-  label,
+function SectionHeading({
+  eyebrow,
   title,
   description,
+  align = "center",
 }: {
-  label: string;
+  eyebrow: string;
   title: string;
-  description?: string;
+  description: string;
+  align?: "left" | "center";
 }) {
   return (
-    <Stack
-      spacing={2}
-      style={{ alignItems: "center" }}
-      sx={{ textAlign: "center", mb: 7 }}
+    <Box
+      sx={{
+        maxWidth: 720,
+        mx: align === "center" ? "auto" : 0,
+        textAlign: align,
+        mb: 5,
+      }}
     >
-      <Typography sx={eyebrow}>{label}</Typography>
-      <Typography component="h2" sx={sectionHeading}>
+      <Typography
+        sx={{
+          color: primary,
+          fontWeight: 800,
+          fontSize: 13,
+          letterSpacing: 1.5,
+          textTransform: "uppercase",
+          mb: 1.5,
+        }}
+      >
+        {eyebrow}
+      </Typography>
+
+      <Typography
+        component="h2"
+        sx={{
+          color: navy,
+          fontWeight: 800,
+          fontSize: { xs: 29, md: 40 },
+          lineHeight: 1.2,
+          letterSpacing: -1,
+          mb: 2,
+        }}
+      >
         {title}
       </Typography>
-      {description && (
-        <Typography
-          sx={{
-            color: muted,
-            maxWidth: 680,
-            lineHeight: 1.9,
-            fontSize: { xs: ".95rem", md: "1.02rem" },
-          }}
-        >
-          {description}
-        </Typography>
-      )}
-    </Stack>
+
+      <Typography
+        sx={{
+          color: muted,
+          fontSize: { xs: 15, md: 17 },
+          lineHeight: 1.8,
+        }}
+      >
+        {description}
+      </Typography>
+    </Box>
   );
 }
 
-function HomePage() {
+export default function HomePage() {
   return (
     <Box
       id="top"
       sx={{
-        minHeight: "100vh",
-        backgroundColor: "#ffffff",
+        bgcolor: "#ffffff",
         color: navy,
         overflow: "hidden",
-        "& *": { boxSizing: "border-box" },
-        "& section[id]": { scrollMarginTop: "95px" },
+        scrollBehavior: "smooth",
       }}
     >
-      {/* NAVIGATION */}
+      {/* Navigation */}
       <AppBar
         position="sticky"
         elevation={0}
         sx={{
-          backgroundColor: "rgba(255,255,255,.93)",
-          backdropFilter: "blur(20px)",
+          bgcolor: "rgba(255,255,255,0.96)",
           color: navy,
           borderBottom: "1px solid #e8edf5",
+          backdropFilter: "blur(12px)",
         }}
       >
         <Container maxWidth="lg">
           <Toolbar
             disableGutters
             sx={{
-              minHeight: { xs: 68, md: 78 },
+              minHeight: 76,
               justifyContent: "space-between",
+              gap: 2,
             }}
           >
-            <Stack direction="row" spacing={1.3} style={{ alignItems: "center" }}>
+            <Stack
+              direction="row"
+              style={{ alignItems: "center" }}
+              spacing={1}
+              component="a"
+              href="#top"
+              sx={{ textDecoration: "none", color: navy }}
+            >
               <Box
                 sx={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: "14px",
-                  background: "linear-gradient(135deg,#2563eb,#173e80)",
+                  width: 40,
+                  height: 40,
+                  borderRadius: 2.5,
+                  bgcolor: primary,
                   display: "grid",
                   placeItems: "center",
-                  color: "white",
-                  boxShadow: "0 7px 18px rgba(37,99,235,.25)",
+                  color: "#fff",
                 }}
               >
                 <SecurityRoundedIcon />
@@ -286,45 +241,563 @@ function HomePage() {
 
               <Typography
                 sx={{
-                  fontWeight: 950,
-                  fontSize: "1.5rem",
-                  letterSpacing: "-1px",
+                  fontSize: 23,
+                  fontWeight: 900,
+                  letterSpacing: -0.8,
                 }}
               >
                 ExamGuard
-                <Box component="span" sx={{ color: primary }}>
-                  .
-                </Box>
               </Typography>
             </Stack>
 
             <Stack
               direction="row"
-              spacing={{ xs: 1.5, md: 4 }}
+              spacing={{ xs: 1.5, md: 3 }}
               style={{ alignItems: "center" }}
+              sx={{
+                display: { xs: "none", md: "flex" },
+              }}
             >
               {[
-                { label: "Features", href: "#features" },
-                { label: "How It Works", href: "#how-it-works" },
-                { label: "FAQ", href: "#faq" },
-              ].map((item) => (
-                <Box
-                  key={item.label}
+                ["Home", "#top"],
+                ["Features", "#features"],
+                ["About", "#about"],
+                ["How It Works", "#how-it-works"],
+                ["Contact", "#contact"],
+              ].map(([label, href]) => (
+                <Typography
+                  key={label}
                   component="a"
-                  href={item.href}
+                  href={href}
                   sx={{
-                    display: { xs: "none", md: "block" },
-                    color: muted,
+                    color: "#475569",
+                    fontSize: 14,
+                    fontWeight: 700,
                     textDecoration: "none",
-                    fontSize: ".9rem",
-                    fontWeight: 750,
-                    transition: ".2s",
+                    transition: "color 0.2s",
                     "&:hover": { color: primary },
                   }}
                 >
-                  {item.label}
-                </Box>
+                  {label}
+                </Typography>
               ))}
+            </Stack>
+
+            <Button
+              component={Link}
+              to="/login"
+              variant="contained"
+              endIcon={<ArrowForwardRoundedIcon />}
+              sx={{
+                bgcolor: primary,
+                borderRadius: 2,
+                px: 3,
+                py: 1.2,
+                fontWeight: 800,
+                textTransform: "none",
+                boxShadow: "0 6px 16px rgba(37,99,235,0.2)",
+                "&:hover": { bgcolor: "#1d4ed8" },
+              }}
+            >
+              Login
+            </Button>
+          </Toolbar>
+        </Container>
+      </AppBar>
+
+      {/* Hero */}
+      <Box
+        sx={{
+          position: "relative",
+          background:
+            "linear-gradient(135deg, #f8fbff 0%, #eef5ff 55%, #ffffff 100%)",
+          py: { xs: 8, md: 13 },
+        }}
+      >
+        <Box
+          sx={{
+            position: "absolute",
+            width: 420,
+            height: 420,
+            borderRadius: "50%",
+            bgcolor: "rgba(37,99,235,0.06)",
+            top: -180,
+            right: -120,
+          }}
+        />
+
+        <Container maxWidth="lg" sx={{ position: "relative" }}>
+          <Grid container spacing={7} style={{ alignItems: "center" }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Box sx={{ maxWidth: 600 }}>
+                <Box
+                  sx={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 1,
+                    bgcolor: "#dbeafe",
+                    color: "#1d4ed8",
+                    borderRadius: 10,
+                    px: 2,
+                    py: 0.9,
+                    mb: 3,
+                  }}
+                >
+                  <VerifiedUserRoundedIcon sx={{ fontSize: 18 }} />
+                  <Typography
+                    sx={{
+                      fontSize: 12,
+                      fontWeight: 800,
+                      letterSpacing: 0.6,
+                    }}
+                  >
+                    ONLINE EXAMINATION PLATFORM
+                  </Typography>
+                </Box>
+
+                <Typography
+                  component="h1"
+                  sx={{
+                    fontSize: { xs: 39, sm: 48, md: 58 },
+                    lineHeight: 1.1,
+                    letterSpacing: -2.2,
+                    fontWeight: 900,
+                    color: navy,
+                    mb: 3,
+                  }}
+                >
+                  Organize Exams.
+                  <Box component="span" sx={{ color: primary, display: "block" }}>
+                    Empower Better Assessment.
+                  </Box>
+                </Typography>
+
+                <Typography
+                  sx={{
+                    color: muted,
+                    fontSize: { xs: 16, md: 18 },
+                    lineHeight: 1.85,
+                    mb: 3,
+                    maxWidth: 550,
+                  }}
+                >
+                  Simplify online examinations with one platform to manage
+                  questions, subjects, students, assessments, results, and
+                  supported online proctoring features.
+                </Typography>
+
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={2}
+                  sx={{ mb: 3 }}
+                >
+                  <Button
+                    component={Link}
+                    to="/login"
+                    variant="contained"
+                    size="large"
+                    endIcon={<ArrowForwardRoundedIcon />}
+                    sx={{
+                      px: 3.5,
+                      py: 1.6,
+                      borderRadius: 2.5,
+                      fontWeight: 800,
+                      textTransform: "none",
+                      bgcolor: primary,
+                      boxShadow: "0 10px 24px rgba(37,99,235,0.2)",
+                      "&:hover": { bgcolor: "#1d4ed8" },
+                    }}
+                  >
+                    Get Started
+                  </Button>
+
+                  <Button
+                    component="a"
+                    href="#features"
+                    variant="outlined"
+                    size="large"
+                    sx={{
+                      px: 3.5,
+                      py: 1.6,
+                      borderRadius: 2.5,
+                      borderColor: "#cbd5e1",
+                      color: navy,
+                      fontWeight: 800,
+                      textTransform: "none",
+                      "&:hover": {
+                        borderColor: primary,
+                        bgcolor: "#eff6ff",
+                      },
+                    }}
+                  >
+                    Explore Features
+                  </Button>
+                </Stack>
+
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  style={{ alignItems: "center" }}
+                  sx={{ color: muted }}
+                >
+                  <CheckCircleRoundedIcon
+                    sx={{ color: "#16a34a", fontSize: 19 }}
+                  />
+                  <Typography sx={{ fontSize: 13, fontWeight: 600 }}>
+                    Examination management and monitoring in one platform
+                  </Typography>
+                </Stack>
+              </Box>
+            </Grid>
+
+            {/* Dashboard-inspired illustration */}
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Box
+                sx={{
+                  position: "relative",
+                  maxWidth: 540,
+                  mx: "auto",
+                  p: { xs: 1, sm: 2 },
+                }}
+              >
+                <Box
+                  sx={{
+                    position: "absolute",
+                    inset: "8% 0 0 8%",
+                    bgcolor: "#bfdbfe",
+                    borderRadius: 6,
+                    transform: "rotate(-5deg)",
+                  }}
+                />
+
+                <Card
+                  elevation={0}
+                  sx={{
+                    position: "relative",
+                    borderRadius: 4,
+                    border: "1px solid #e2e8f0",
+                    boxShadow: "0 24px 70px rgba(15,35,75,0.13)",
+                    overflow: "hidden",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      px: 2.5,
+                      py: 2,
+                      bgcolor: navy,
+                      color: "#fff",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Stack direction="row" spacing={1.2} style={{ alignItems: "center" }}>
+                      <DashboardRoundedIcon />
+                      <Typography sx={{ fontWeight: 800, fontSize: 14 }}>
+                        ExamGuard Dashboard
+                      </Typography>
+                    </Stack>
+                    <Box
+                      sx={{
+                        width: 9,
+                        height: 9,
+                        borderRadius: "50%",
+                        bgcolor: "#4ade80",
+                      }}
+                    />
+                  </Box>
+
+                  <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+                    <Typography
+                      sx={{ fontWeight: 800, fontSize: 19, mb: 0.5 }}
+                    >
+                      Examination Overview
+                    </Typography>
+                    <Typography sx={{ color: muted, fontSize: 12, mb: 3 }}>
+                      A clearer way to organize examination activities
+                    </Typography>
+
+                    <Grid container spacing={1.5}>
+                      {[
+                        {
+                          icon: <AssignmentRoundedIcon />,
+                          label: "Examinations",
+                          color: "#2563eb",
+                        },
+                        {
+                          icon: <QuizRoundedIcon />,
+                          label: "Question Bank",
+                          color: "#7c3aed",
+                        },
+                        {
+                          icon: <GroupsRoundedIcon />,
+                          label: "Students",
+                          color: "#0891b2",
+                        },
+                        {
+                          icon: <AssessmentRoundedIcon />,
+                          label: "Results",
+                          color: "#16a34a",
+                        },
+                      ].map((item) => (
+                        <Grid key={item.label} size={{ xs: 6 }}>
+                          <Box
+                            sx={{
+                              border: "1px solid #e8edf5",
+                              borderRadius: 2.5,
+                              p: 2,
+                              minHeight: 105,
+                            }}
+                          >
+                            <Box
+                              sx={{
+                                width: 35,
+                                height: 35,
+                                borderRadius: 2,
+                                bgcolor: `${item.color}15`,
+                                color: item.color,
+                                display: "grid",
+                                placeItems: "center",
+                                mb: 1.2,
+                              }}
+                            >
+                              {item.icon}
+                            </Box>
+                            <Typography
+                              sx={{ fontSize: 12, fontWeight: 800 }}
+                            >
+                              {item.label}
+                            </Typography>
+                          </Box>
+                        </Grid>
+                      ))}
+                    </Grid>
+
+                    <Box
+                      sx={{
+                        mt: 2.5,
+                        p: 2,
+                        borderRadius: 2.5,
+                        bgcolor: lightBlue,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 1.5,
+                      }}
+                    >
+                      <SecurityRoundedIcon sx={{ color: primary }} />
+                      <Box>
+                        <Typography sx={{ fontWeight: 800, fontSize: 13 }}>
+                          Secure examination experience
+                        </Typography>
+                        <Typography sx={{ color: muted, fontSize: 11 }}>
+                          Access, assessment, and supported monitoring tools
+                        </Typography>
+                      </Box>
+                    </Box>
+                  </CardContent>
+                </Card>
+
+                <Box
+                  sx={{
+                    position: "absolute",
+                    right: -5,
+                    bottom: 25,
+                    bgcolor: "#fff",
+                    borderRadius: 3,
+                    boxShadow: "0 12px 35px rgba(15,35,75,0.13)",
+                    p: 2,
+                    display: { xs: "none", sm: "flex" },
+                    alignItems: "center",
+                    gap: 1.2,
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 38,
+                      height: 38,
+                      bgcolor: "#dcfce7",
+                      color: "#15803d",
+                      borderRadius: 2,
+                      display: "grid",
+                      placeItems: "center",
+                    }}
+                  >
+                    <CheckCircleRoundedIcon />
+                  </Box>
+                  <Box>
+                    <Typography sx={{ fontSize: 12, fontWeight: 800 }}>
+                      Organized assessments
+                    </Typography>
+                    <Typography sx={{ fontSize: 10, color: muted }}>
+                      Manage with confidence
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Platform highlights */}
+      <Box sx={{ py: 4, borderBottom: "1px solid #edf1f7" }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={3}>
+            {[
+              ["01", "Examination Management"],
+              ["02", "Question Organization"],
+              ["03", "Student Access"],
+              ["04", "Results & Monitoring"],
+            ].map(([number, label]) => (
+              <Grid key={number} size={{ xs: 6, md: 3 }}>
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  style={{ alignItems: "center" }}
+                             sx={{ alignItems: "center", justifyContent: "center" }}
+                >
+                  <Typography
+                    sx={{
+                      color: primary,
+                      fontWeight: 900,
+                      fontSize: 23,
+                    }}
+                  >
+                    {number}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      fontWeight: 800,
+                      color: navy,
+                      fontSize: { xs: 12, sm: 14 },
+                    }}
+                  >
+                    {label}
+                  </Typography>
+                </Stack>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* Features */}
+      <Box id="features" sx={{ py: { xs: 8, md: 11 }, scrollMarginTop: 90 }}>
+        <Container maxWidth="lg">
+          <SectionHeading
+            eyebrow="What ExamGuard Offers"
+            title="Everything You Need to Manage Online Examinations"
+            description="Bring essential examination activities together with tools designed to support institutions, educators, administrators, and students."
+          />
+
+          <Grid container spacing={3}>
+            {features.map((feature, index) => (
+              <Grid key={feature.title} size={{ xs: 12, sm: 6, md: 4 }}>
+                <Card
+                  elevation={0}
+                  sx={{
+                    height: "100%",
+                    border: "1px solid #e7edf5",
+                    borderRadius: 3.5,
+                    transition: "all 0.25s ease",
+                    "&:hover": {
+                      transform: "translateY(-6px)",
+                      borderColor: "#bfdbfe",
+                      boxShadow: "0 18px 40px rgba(15,35,75,0.08)",
+                    },
+                  }}
+                >
+                  <CardContent sx={{ p: 3.2 }}>
+                    <Box
+                      sx={{
+                        width: 54,
+                        height: 54,
+                        display: "grid",
+                        placeItems: "center",
+                        borderRadius: 2.5,
+                        bgcolor: index % 2 === 0 ? lightBlue : "#f1f5f9",
+                        color: primary,
+                        mb: 2.5,
+                        "& svg": { fontSize: 29 },
+                      }}
+                    >
+                      {feature.icon}
+                    </Box>
+
+                    <Typography
+                      sx={{
+                        color: navy,
+                        fontWeight: 800,
+                        fontSize: 18,
+                        mb: 1.2,
+                      }}
+                    >
+                      {feature.title}
+                    </Typography>
+
+                    <Typography
+                      sx={{
+                        color: muted,
+                        fontSize: 14,
+                        lineHeight: 1.8,
+                      }}
+                    >
+                      {feature.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
+
+      {/* About / Why ExamGuard */}
+      <Box
+        id="about"
+        sx={{
+          py: { xs: 8, md: 11 },
+          bgcolor: "#f8faff",
+          scrollMarginTop: 90,
+        }}
+      >
+        <Container maxWidth="lg">
+          <Grid container spacing={7} style={{ alignItems: "center" }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <SectionHeading
+                eyebrow="Why Choose ExamGuard"
+                title="A More Organized Approach to Online Assessment"
+                description="ExamGuard brings important examination workflows into one connected platform, helping make online assessment activities easier to organize and manage."
+                align="left"
+              />
+
+              <Stack spacing={2.2}>
+                {benefits.map((benefit) => (
+                  <Stack
+                    key={benefit}
+                    direction="row"
+                    spacing={1.5}
+                    style={{ alignItems: "flex-start" }}
+                  >
+                    <CheckCircleRoundedIcon
+                      sx={{
+                        color: "#16a34a",
+                        fontSize: 22,
+                        mt: 0.1,
+                      }}
+                    />
+                    <Typography
+                      sx={{
+                        color: "#334155",
+                        fontSize: 15,
+                        lineHeight: 1.7,
+                      }}
+                    >
+                      {benefit}
+                    </Typography>
+                  </Stack>
+                ))}
+              </Stack>
 
               <Button
                 component={Link}
@@ -332,1380 +805,476 @@ function HomePage() {
                 variant="contained"
                 endIcon={<ArrowForwardRoundedIcon />}
                 sx={{
-                  borderRadius: "12px",
-                  px: { xs: 2, md: 3 },
-                  py: 1.2,
-                  fontWeight: 850,
+                  mt: 4,
+                  px: 3,
+                  py: 1.4,
+                  bgcolor: primary,
+                  borderRadius: 2,
+                  fontWeight: 800,
                   textTransform: "none",
-                  background: "linear-gradient(135deg,#2563eb,#1746a2)",
-                  boxShadow: "0 6px 18px rgba(37,99,235,.22)",
-                  "&:hover": {
-                    background: "#1746a2",
-                    transform: "translateY(-2px)",
-                  },
+                  "&:hover": { bgcolor: "#1d4ed8" },
                 }}
               >
-                Login
+                Explore ExamGuard
               </Button>
-            </Stack>
-          </Toolbar>
-        </Container>
-      </AppBar>
+            </Grid>
 
-      <Box component="main">
-        {/* HERO */}
-        <Box
-          component="section"
-          sx={{
-            position: "relative",
-            background:
-              "radial-gradient(ellipse at 80% 15%,rgba(59,130,246,.20),transparent 35%),radial-gradient(ellipse at 10% 90%,rgba(96,165,250,.13),transparent 35%),linear-gradient(135deg,#f5f9ff 0%,#eaf2ff 55%,#ffffff 100%)",
-            py: { xs: 8, md: 13 },
-            overflow: "hidden",
-          }}
-        >
-          <Box
-            sx={{
-              position: "absolute",
-              width: 440,
-              height: 440,
-              borderRadius: "50%",
-              border: "1px solid rgba(37,99,235,.09)",
-              top: -230,
-              right: -100,
-            }}
-          />
-
-          <Box
-            sx={{
-              position: "absolute",
-              width: 300,
-              height: 300,
-              borderRadius: "50%",
-              border: "1px solid rgba(37,99,235,.09)",
-              bottom: -180,
-              left: "35%",
-            }}
-          />
-
-          <Container maxWidth="lg" sx={{ position: "relative" }}>
-            <Grid
-              container
-              spacing={{ xs: 6, md: 7 }}
-              style={{ alignItems: "center" }}
-            >
-              <Grid size={{ xs: 12, md: 6 }}>
-                <Stack spacing={3}>
-                  <Box
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 1,
-                      backgroundColor: "#dbeafe",
-                      border: "1px solid #bfdbfe",
-                      borderRadius: 20,
-                      px: 2,
-                      py: 1,
-                      width: "fit-content",
-                    }}
-                  >
-                    <AutoAwesomeRoundedIcon
-                      sx={{ color: primary, fontSize: 18 }}
-                    />
-                    <Typography sx={eyebrow}>
-                      SMARTER ONLINE EXAMINATIONS
-                    </Typography>
-                  </Box>
-
-                  <Typography
-                    component="h1"
-                    sx={{
-                      fontWeight: 950,
-                      color: navy,
-                      fontSize: {
-                        xs: "2.7rem",
-                        sm: "3.4rem",
-                        md: "4.05rem",
-                      },
-                      letterSpacing: "-2.8px",
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    A Smarter Way to Manage{" "}
-                    <Box
-                      component="span"
-                      sx={{
-                        background: "linear-gradient(90deg,#2563eb,#06b6d4)",
-                        backgroundClip: "text",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
-                    >
-                      Online Examinations.
-                    </Box>
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      color: muted,
-                      fontSize: { xs: "1rem", md: "1.12rem" },
-                      lineHeight: 1.9,
-                      maxWidth: 550,
-                    }}
-                  >
-                    Organize examinations, manage questions and users, provide
-                    student exam access, review results, and support online
-                    exam monitoring — all in one platform.
-                  </Typography>
-
-                  <Stack
-                    direction={{ xs: "column", sm: "row" }}
-                    spacing={2}
-                  >
-                    <Button
-                      component={Link}
-                      to="/login"
-                      variant="contained"
-                      size="large"
-                      endIcon={<ArrowForwardRoundedIcon />}
-                      sx={{
-                        px: 4,
-                        py: 1.7,
-                        borderRadius: "13px",
-                        textTransform: "none",
-                        fontWeight: 850,
-                        background: "linear-gradient(135deg,#2563eb,#1746a2)",
-                        boxShadow: "0 12px 28px rgba(37,99,235,.25)",
-                        "&:hover": {
-                          background: "#1746a2",
-                          transform: "translateY(-3px)",
-                        },
-                      }}
-                    >
-                      Get Started
-                    </Button>
-
-                    <Button
-                      href="#features"
-                      variant="outlined"
-                      size="large"
-                      endIcon={<PlayCircleOutlineRoundedIcon />}
-                      sx={{
-                        px: 3.5,
-                        py: 1.7,
-                        borderRadius: "13px",
-                        textTransform: "none",
-                        fontWeight: 800,
-                        borderColor: "#cbd5e1",
-                        color: navy,
-                        backgroundColor: "#ffffff",
-                        "&:hover": {
-                          borderColor: primary,
-                          backgroundColor: "#eff6ff",
-                        },
-                      }}
-                    >
-                      Explore Features
-                    </Button>
-                  </Stack>
-
-                  <Stack direction="row" spacing={1} style={{ alignItems: "center" }}>
-                    <CheckCircleRoundedIcon
-                      sx={{ color: "#16a34a", fontSize: 20 }}
-                    />
-                    <Typography
-                      variant="body2"
-                      sx={{ color: "#475569", fontWeight: 600 }}
-                    >
-                      Examination management and online proctoring in one
-                      platform.
-                    </Typography>
-                  </Stack>
-                </Stack>
-              </Grid>
-
-              {/* DASHBOARD PREVIEW */}
-              <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Box
+                sx={{
+                  bgcolor: navy,
+                  color: "#fff",
+                  borderRadius: 5,
+                  p: { xs: 3, sm: 4 },
+                  position: "relative",
+                  overflow: "hidden",
+                }}
+              >
                 <Box
                   sx={{
-                    position: "relative",
-                    p: { xs: 1.2, md: 2.2 },
-                    borderRadius: 5,
-                    background:
-                      "linear-gradient(145deg,#dbeafe,#eff6ff,#dbeafe)",
-                    border: "1px solid #dbeafe",
-                    boxShadow: "0 30px 70px rgba(37,99,235,.10)",
+                    position: "absolute",
+                    width: 220,
+                    height: 220,
+                    borderRadius: "50%",
+                    bgcolor: "rgba(59,130,246,0.17)",
+                    right: -80,
+                    top: -90,
                   }}
-                >
-                  <Card
-                    elevation={0}
+                />
+
+                <Box sx={{ position: "relative" }}>
+                  <Typography
                     sx={{
-                      borderRadius: 4,
-                      overflow: "hidden",
-                      border: "1px solid #dbe5f4",
-                      boxShadow: "0 25px 60px rgba(15,40,85,.15)",
+                      color: "#93c5fd",
+                      fontSize: 12,
+                      fontWeight: 800,
+                      letterSpacing: 1.5,
+                      mb: 1.5,
                     }}
                   >
-                    <Box
-                      sx={{
-                        px: 2.5,
-                        py: 2,
-                        borderBottom: "1px solid #edf1f7",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        backgroundColor: "#ffffff",
-                      }}
-                    >
-                      <Stack direction="row" spacing={1.2} style={{ alignItems: "center" }}>
-                        <Box
-                          sx={{
-                            width: 36,
-                            height: 36,
-                            borderRadius: 2,
-                            background: "linear-gradient(135deg,#2563eb,#173e80)",
-                            display: "grid",
-                            placeItems: "center",
-                            color: "white",
-                          }}
-                        >
-                          <SecurityRoundedIcon sx={{ fontSize: 19 }} />
-                        </Box>
+                    ONE CONNECTED PLATFORM
+                  </Typography>
 
-                        <Box>
-                          <Typography
-                            sx={{
-                              fontWeight: 900,
-                              fontSize: ".95rem",
-                              color: navy,
-                            }}
-                          >
-                            ExamGuard
-                          </Typography>
-                          <Typography sx={{ color: muted, fontSize: ".67rem" }}>
-                            EXAMINATION PORTAL
-                          </Typography>
-                        </Box>
-                      </Stack>
-
-                      <Box
-                        sx={{
-                          px: 1.3,
-                          py: 0.6,
-                          borderRadius: 2,
-                          backgroundColor: "#ecfdf5",
-                          color: "#15803d",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 0.6,
-                        }}
-                      >
-                        <LockRoundedIcon sx={{ fontSize: 13 }} />
-                        <Typography sx={{ fontSize: ".68rem", fontWeight: 800 }}>
-                          SECURE
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    <Box
-                      sx={{
-                        p: { xs: 2, sm: 3 },
-                        backgroundColor: "#f7f9fd",
-                      }}
-                    >
-                      <Stack
-                        direction="row"
-                        style={{ justifyContent: "space-between", alignItems: "center" }}
-                        sx={{ mb: 2.5 }}
-                      >
-                        <Box>
-                          <Typography
-                            sx={{
-                              fontWeight: 900,
-                              fontSize: "1.2rem",
-                              color: navy,
-                            }}
-                          >
-                            Dashboard Overview
-                          </Typography>
-                          <Typography sx={{ color: muted, fontSize: ".8rem" }}>
-                            Your examination workspace
-                          </Typography>
-                        </Box>
-                        <DashboardRoundedIcon
-                          sx={{ color: "#94a3b8", fontSize: 28 }}
-                        />
-                      </Stack>
-
-                      <Grid container spacing={1.5}>
-                        {[
-                          {
-                            title: "Examinations",
-                            value: "Manage",
-                            icon: <AssignmentRoundedIcon />,
-                            color: "#2563eb",
-                            bg: "#dbeafe",
-                          },
-                          {
-                            title: "Questions",
-                            value: "Organize",
-                            icon: <QuizRoundedIcon />,
-                            color: "#7c3aed",
-                            bg: "#ede9fe",
-                          },
-                          {
-                            title: "Students",
-                            value: "Access",
-                            icon: <GroupsRoundedIcon />,
-                            color: "#0891b2",
-                            bg: "#cffafe",
-                          },
-                          {
-                            title: "Results",
-                            value: "Review",
-                            icon: <AssessmentRoundedIcon />,
-                            color: "#16a34a",
-                            bg: "#dcfce7",
-                          },
-                        ].map((item) => (
-                          <Grid key={item.title} size={{ xs: 6 }}>
-                            <Card
-                              elevation={0}
-                              sx={{
-                                height: "100%",
-                                border: "1px solid #e7edf5",
-                                borderRadius: 3,
-                                backgroundColor: "#ffffff",
-                                transition: ".25s",
-                                "&:hover": {
-                                  transform: "translateY(-3px)",
-                                  boxShadow: "0 8px 20px rgba(15,40,85,.08)",
-                                },
-                              }}
-                            >
-                              <CardContent
-                                sx={{
-                                  p: 2,
-                                  "&:last-child": { pb: 2 },
-                                }}
-                              >
-                                <Box
-                                  sx={{
-                                    width: 38,
-                                    height: 38,
-                                    borderRadius: 2,
-                                    backgroundColor: item.bg,
-                                    color: item.color,
-                                    display: "grid",
-                                    placeItems: "center",
-                                    mb: 1.2,
-                                  }}
-                                >
-                                  {item.icon}
-                                </Box>
-                                <Typography
-                                  sx={{
-                                    color: muted,
-                                    fontSize: ".76rem",
-                                    fontWeight: 600,
-                                  }}
-                                >
-                                  {item.title}
-                                </Typography>
-                                <Typography
-                                  sx={{
-                                    fontWeight: 850,
-                                    color: navy,
-                                    fontSize: ".94rem",
-                                  }}
-                                >
-                                  {item.value}
-                                </Typography>
-                              </CardContent>
-                            </Card>
-                          </Grid>
-                        ))}
-                      </Grid>
-
-                      <Card
-                        elevation={0}
-                        sx={{
-                          mt: 2,
-                          p: 2.2,
-                          border: "1px solid #e7edf5",
-                          borderRadius: 3,
-                        }}
-                      >
-                        <Stack
-                          direction="row"
-                          style={{ justifyContent: "space-between", alignItems: "center" }}
-                        >
-                          <Typography sx={{ fontWeight: 850, color: navy }}>
-                            Platform Capabilities
-                          </Typography>
-                          <TrendingUpRoundedIcon sx={{ color: primary }} />
-                        </Stack>
-
-                        {[
-                          "Question Management",
-                          "Examination Management",
-                          "Online Proctoring",
-                        ].map((label, index) => (
-                          <Box key={label} sx={{ mt: 1.8 }}>
-                            <Stack
-                              direction="row"
-                              style={{ justifyContent: "space-between", alignItems: "center" }}
-                            >
-                              <Typography
-                                sx={{
-                                  fontSize: ".76rem",
-                                  color: muted,
-                                  fontWeight: 600,
-                                }}
-                              >
-                                {label}
-                              </Typography>
-                              <CheckCircleRoundedIcon
-                                sx={{ fontSize: 17, color: "#16a34a" }}
-                              />
-                            </Stack>
-                            <Box
-                              sx={{
-                                mt: 0.7,
-                                height: 6,
-                                backgroundColor: "#e2e8f0",
-                                borderRadius: 5,
-                                overflow: "hidden",
-                              }}
-                            >
-                              <Box
-                                sx={{
-                                  width: `${95 - index * 10}%`,
-                                  height: "100%",
-                                  borderRadius: 5,
-                                  background:
-                                    "linear-gradient(90deg,#2563eb,#38bdf8)",
-                                }}
-                              />
-                            </Box>
-                          </Box>
-                        ))}
-                      </Card>
-                    </Box>
-                  </Card>
-
-                  {/* FLOATING CARD */}
-                  <Box
+                  <Typography
                     sx={{
-                      position: "absolute",
-                      right: { xs: -4, md: -22 },
-                      bottom: { xs: 18, md: 32 },
-                      background: "#ffffff",
-                      border: "1px solid #e5eaf3",
-                      borderRadius: 3,
-                      p: 1.7,
-                      boxShadow: "0 15px 35px rgba(15,40,85,.16)",
-                      display: "flex",
-                      gap: 1.3,
-                      alignItems: "center",
+                      fontSize: { xs: 26, sm: 32 },
+                      lineHeight: 1.25,
+                      fontWeight: 900,
+                      mb: 2,
                     }}
                   >
-                    <Box
-                      sx={{
-                        backgroundColor: "#dcfce7",
-                        color: "#16a34a",
-                        p: 1,
-                        borderRadius: 2,
-                      }}
-                    >
-                      <VerifiedUserRoundedIcon />
-                    </Box>
-                    <Box>
-                      <Typography sx={{ fontWeight: 850, fontSize: ".8rem" }}>
-                        Exam Management
-                      </Typography>
-                      <Typography sx={{ color: muted, fontSize: ".68rem" }}>
-                        One centralized platform
-                      </Typography>
-                    </Box>
-                  </Box>
-                </Box>
-              </Grid>
-            </Grid>
+                    From exam preparation to results review.
+                  </Typography>
 
-            {/* TRUST STRIP */}
-            <Box
-              sx={{
-                mt: { xs: 7, md: 10 },
-                pt: 3,
-                borderTop: "1px solid #dbe5f4",
-              }}
-            >
-              <Grid container spacing={3}>
-                {[
-                  {
-                    icon: <SecurityRoundedIcon />,
-                    label: "Secure Exam Access",
-                  },
-                  {
-                    icon: <QuizRoundedIcon />,
-                    label: "Question Management",
-                  },
-                  {
-                    icon: <VideocamRoundedIcon />,
-                    label: "Online Proctoring",
-                  },
-                  {
-                    icon: <AssessmentRoundedIcon />,
-                    label: "Results Management",
-                  },
-                ].map((item) => (
-                  <Grid key={item.label} size={{ xs: 6, md: 3 }}>
-                    <Stack
-                      direction="row"
-                      spacing={1}
-                      style={{ alignItems: "center" ,  justifyContent: "center" }}
-                    >
-                      <Box sx={{ color: primary, display: "flex" }}>
-                        {item.icon}
-                      </Box>
-                      <Typography
-                        sx={{
-                          color: "#475569",
-                          fontSize: { xs: ".72rem", sm: ".82rem" },
-                          fontWeight: 750,
-                        }}
-                      >
-                        {item.label}
-                      </Typography>
-                    </Stack>
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          </Container>
-        </Box>
-
-        {/* ABOUT */}
-        <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
-          <Container maxWidth="md">
-            <Stack spacing={2.5} style={{ alignItems: "center" }} sx={{ textAlign: "center" }}>
-              <Typography sx={eyebrow}>ABOUT EXAMGUARD</Typography>
-
-              <Typography component="h2" sx={sectionHeading}>
-                One Platform for Your Online Examination Activities
-              </Typography>
-
-              <Typography
-                sx={{
-                  color: muted,
-                  lineHeight: 2,
-                  fontSize: { xs: ".98rem", md: "1.06rem" },
-                }}
-              >
-                Managing examinations involves more than conducting a test.
-                Institutions need to organize academic subjects, prepare
-                questions, manage users, assign examinations, and review
-                student results. ExamGuard brings these essential activities
-                together in a centralized online examination platform.
-              </Typography>
-
-              <Typography sx={{ color: muted, lineHeight: 1.9 }}>
-                Whether you are organizing an examination or participating in
-                an assigned online test, ExamGuard provides a structured
-                digital environment for examination activities.
-              </Typography>
-            </Stack>
-          </Container>
-        </Box>
-
-        {/* FEATURES */}
-        <Box
-          component="section"
-          id="features"
-          sx={{
-            py: { xs: 8, md: 12 },
-            background:
-              "linear-gradient(180deg,#f7faff 0%,#f1f6ff 100%)",
-          }}
-        >
-          <Container maxWidth="lg">
-            <SectionTitle
-              label="PLATFORM FEATURES"
-              title="Everything You Need to Manage Exams"
-              description="Explore the examination management and online monitoring features available in ExamGuard."
-            />
-
-            <Grid container spacing={3}>
-              {features.map((feature, index) => (
-                <Grid key={feature.title} size={{ xs: 12, sm: 6, md: 4 }}>
-                  <Card
-                    elevation={0}
+                  <Typography
                     sx={{
-                      height: "100%",
-                      border: "1px solid #e4eaf4",
-                      borderRadius: 4,
-                      backgroundColor: "#ffffff",
-                      ...cardHover,
+                      color: "#cbd5e1",
+                      lineHeight: 1.8,
+                      fontSize: 14,
+                      mb: 4,
                     }}
                   >
-                    <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
-                      <Stack
-                        direction="row"
-                        style={{ alignItems: "center" ,  justifyContent: "space-between" }}
-                        sx={{ mb: 3 }}
-                      >
-                        <Box
-                          sx={{
-                            width: 60,
-                            height: 60,
-                            borderRadius: "18px",
-                            display: "grid",
-                            placeItems: "center",
-                            color: "white",
-                            background:
-                              index % 2 === 0
-                                ? "linear-gradient(135deg,#2563eb,#38bdf8)"
-                                : "linear-gradient(135deg,#1746a2,#6366f1)",
-                            boxShadow: "0 9px 20px rgba(37,99,235,.17)",
-                            "& svg": { fontSize: 30 },
-                          }}
-                        >
-                          {feature.icon}
-                        </Box>
-
-                        <Typography
-                          sx={{
-                            color: "#94a3b8",
-                            fontSize: ".62rem",
-                            fontWeight: 900,
-                            letterSpacing: 1,
-                          }}
-                        >
-                          {feature.tag}
-                        </Typography>
-                      </Stack>
-
-                      <Typography
-                        component="h3"
-                        sx={{
-                          fontWeight: 850,
-                          color: navy,
-                          fontSize: "1.13rem",
-                          mb: 1.5,
-                        }}
-                      >
-                        {feature.title}
-                      </Typography>
-
-                      <Typography
-                        sx={{
-                          color: muted,
-                          lineHeight: 1.85,
-                          fontSize: ".92rem",
-                        }}
-                      >
-                        {feature.description}
-                      </Typography>
-
-                      <Box
-                        sx={{
-                          mt: 2.5,
-                          width: 40,
-                          height: 4,
-                          borderRadius: 3,
-                          background:
-                            "linear-gradient(90deg,#2563eb,#38bdf8)",
-                        }}
-                      />
-                    </CardContent>
-                  </Card>
-                </Grid>
-              ))}
-            </Grid>
-          </Container>
-        </Box>
-
-        {/* PROCTORING */}
-        <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
-          <Container maxWidth="lg">
-            <Grid container spacing={6} style={{ alignItems: "center" }}>
-              <Grid size={{ xs: 12, md: 6 }}>
-                <Stack spacing={2.5}>
-                  <Typography sx={eyebrow}>
-                    ONLINE EXAM PROCTORING
+                    Manage the key stages of your online examination process
+                    with a single platform.
                   </Typography>
 
-                  <Typography component="h2" sx={sectionHeading}>
-                    Support a More Monitored Online Exam Experience
-                  </Typography>
-
-                  <Typography sx={{ color: muted, lineHeight: 1.95 }}>
-                    Online examinations can require additional monitoring.
-                    ExamGuard includes proctoring capabilities that support
-                    webcam monitoring and screen-sharing or recording during
-                    examinations where these features are enabled.
-                  </Typography>
-
-                  <Typography sx={{ color: muted, lineHeight: 1.95 }}>
-                    These tools help institutions manage online examination
-                    sessions and review available proctoring information as
-                    part of their examination process.
-                  </Typography>
-
-                  <Stack spacing={1.5} sx={{ pt: 1 }}>
+                  <Stack spacing={2}>
                     {[
-                      "Webcam monitoring with participant consent",
-                      "Screen sharing for supported examinations",
-                      "Recording and review capabilities",
-                    ].map((item) => (
+                      ["Prepare", "Subjects and question management"],
+                      ["Conduct", "Examination access and monitoring"],
+                      ["Review", "Results and assessment information"],
+                    ].map(([title, description], index) => (
                       <Stack
-                        key={item}
+                        key={title}
                         direction="row"
-                        spacing={1.2}
+                        spacing={2}
                         style={{ alignItems: "center" }}
+                        sx={{
+                          p: 2,
+                          borderRadius: 2.5,
+                          bgcolor: "rgba(255,255,255,0.08)",
+                          border: "1px solid rgba(255,255,255,0.1)",
+                        }}
                       >
-                        <CheckCircleRoundedIcon
-                          sx={{ color: "#16a34a", fontSize: 20 }}
-                        />
-                        <Typography
+                        <Box
                           sx={{
-                            color: "#334155",
-                            fontWeight: 650,
-                            fontSize: ".92rem",
+                            width: 38,
+                            height: 38,
+                            flexShrink: 0,
+                            borderRadius: 2,
+                            bgcolor: "rgba(96,165,250,0.2)",
+                            color: "#bfdbfe",
+                            display: "grid",
+                            placeItems: "center",
+                            fontWeight: 900,
                           }}
                         >
-                          {item}
-                        </Typography>
+                          0{index + 1}
+                        </Box>
+                        <Box>
+                          <Typography sx={{ fontWeight: 800, fontSize: 14 }}>
+                            {title}
+                          </Typography>
+                          <Typography
+                            sx={{ color: "#cbd5e1", fontSize: 12 }}
+                          >
+                            {description}
+                          </Typography>
+                        </Box>
                       </Stack>
                     ))}
                   </Stack>
-                </Stack>
-              </Grid>
+                </Box>
+              </Box>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
 
-              <Grid size={{ xs: 12, md: 6 }}>
+      {/* How it works */}
+      <Box
+        id="how-it-works"
+        sx={{ py: { xs: 8, md: 11 }, scrollMarginTop: 90 }}
+      >
+        <Container maxWidth="lg">
+          <SectionHeading
+            eyebrow="How It Works"
+            title="A Simple Examination Workflow"
+            description="Move through the essential stages of online assessment with a clear and organized process."
+          />
+
+          <Grid container spacing={3}>
+            {steps.map((step) => (
+              <Grid key={step.number} size={{ xs: 12, md: 4 }}>
                 <Box
                   sx={{
-                    background:
-                      "radial-gradient(circle at top right,rgba(59,130,246,.35),transparent 35%),linear-gradient(145deg,#101c35,#173e80)",
-                    borderRadius: 5,
-                    p: { xs: 2.5, sm: 3.5 },
-                    boxShadow: "0 25px 60px rgba(16,28,53,.2)",
+                    height: "100%",
+                    p: 3.5,
+                    border: "1px solid #e7edf5",
+                    borderRadius: 3.5,
+                    bgcolor: "#fff",
                   }}
                 >
                   <Stack
                     direction="row"
-                    style={{ justifyContent: "space-between" ,  alignItems: "center" }}
-                    sx={{ mb: 3 }}
+                    style={{ alignItems: "center" }}
+                    sx={{ alignItems: "center", justifyContent: "space-between", mb: 3 }}
+                 
                   >
-                    <Typography
-                      sx={{
-                        color: "white",
-                        fontWeight: 850,
-                        fontSize: "1.1rem",
-                      }}
-                    >
-                      Proctoring Capabilities
-                    </Typography>
-
                     <Box
                       sx={{
-                        color: "#86efac",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 0.8,
+                        width: 52,
+                        height: 52,
+                        bgcolor: lightBlue,
+                        color: primary,
+                        borderRadius: 2.5,
+                        display: "grid",
+                        placeItems: "center",
+                        "& svg": { fontSize: 28 },
                       }}
                     >
-                      <Box
-                        sx={{
-                          width: 8,
-                          height: 8,
-                          borderRadius: "50%",
-                          backgroundColor: "#4ade80",
-                        }}
-                      />
-                      <Typography sx={{ fontSize: ".72rem", fontWeight: 750 }}>
-                        FEATURE OVERVIEW
-                      </Typography>
+                      {step.icon}
                     </Box>
+
+                    <Typography
+                      sx={{
+                        fontSize: 30,
+                        fontWeight: 900,
+                        color: "#dbeafe",
+                      }}
+                    >
+                      {step.number}
+                    </Typography>
                   </Stack>
 
-                  {[
-                    {
-                      icon: <VideocamRoundedIcon />,
-                      title: "Webcam Monitoring",
-                      description:
-                        "Webcam-based monitoring when enabled and consented to.",
-                    },
-                    {
-                      icon: <ScreenShareRoundedIcon />,
-                      title: "Screen Sharing and Recording",
-                      description:
-                        "Capabilities for supported examination sessions.",
-                    },
-                    {
-                      icon: <VisibilityRoundedIcon />,
-                      title: "Proctoring Review",
-                      description:
-                        "Review available examination monitoring information.",
-                    },
-                  ].map((item) => (
-                    <Card
-                      key={item.title}
-                      elevation={0}
-                      sx={{
-                        mb: 2,
-                        borderRadius: 3,
-                        backgroundColor: "rgba(255,255,255,.08)",
-                        border: "1px solid rgba(255,255,255,.13)",
-                        color: "white",
-                        transition: ".25s ease",
-                        "&:hover": {
-                          backgroundColor: "rgba(255,255,255,.13)",
-                          transform: "translateX(4px)",
-                        },
-                      }}
-                    >
-                      <CardContent
-                        sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}
-                      >
-                        <Stack
-                          direction="row"
-                          spacing={2}
-                          style={{ alignItems: "center" }}
-                        >
-                          <Box
-                            sx={{
-                              width: 50,
-                              height: 50,
-                              borderRadius: 2.5,
-                              display: "grid",
-                              placeItems: "center",
-                              backgroundColor: "rgba(96,165,250,.18)",
-                              color: "#93c5fd",
-                              flexShrink: 0,
-                              "& svg": { fontSize: 28 },
-                            }}
-                          >
-                            {item.icon}
-                          </Box>
+                  <Typography
+                    sx={{ fontSize: 21, fontWeight: 900, mb: 1.2 }}
+                  >
+                    {step.title}
+                  </Typography>
 
-                          <Box>
-                            <Typography sx={{ fontWeight: 850 }}>
-                              {item.title}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                color: "#cbd5e1",
-                                mt: 0.5,
-                                lineHeight: 1.7,
-                                fontSize: ".85rem",
-                              }}
-                            >
-                              {item.description}
-                            </Typography>
-                          </Box>
-                        </Stack>
-                      </CardContent>
-                    </Card>
-                  ))}
+                  <Typography
+                    sx={{ color: muted, fontSize: 14, lineHeight: 1.8 }}
+                  >
+                    {step.description}
+                  </Typography>
                 </Box>
               </Grid>
-            </Grid>
-          </Container>
-        </Box>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
 
-        {/* HOW IT WORKS */}
-        <Box
-          component="section"
-          id="how-it-works"
-          sx={{
-            py: { xs: 8, md: 12 },
-            backgroundColor: "#f7faff",
-          }}
-        >
-          <Container maxWidth="lg">
-            <SectionTitle
-              label="HOW IT WORKS"
-              title="A Structured Approach to Online Examinations"
-              description="From examination preparation to student participation and results review, bring every important step together."
-            />
+      {/* Audience */}
+      <Box sx={{ py: { xs: 8, md: 10 }, bgcolor: "#f8faff" }}>
+        <Container maxWidth="lg">
+          <SectionHeading
+            eyebrow="Who Can Use ExamGuard"
+            title="Built Around the Examination Experience"
+            description="Support the different people involved in planning, conducting, and taking online examinations."
+          />
 
-            <Grid container spacing={3}>
-              {steps.map((step, index) => (
-                <Grid key={step.number} size={{ xs: 12, md: 4 }}>
-                  <Card
-                    elevation={0}
-                    sx={{
-                      height: "100%",
-                      p: 2,
-                      border: "1px solid #e4eaf4",
-                      borderRadius: 4,
-                      backgroundColor: "#ffffff",
-                      ...cardHover,
-                    }}
-                  >
-                    <CardContent sx={{ p: 2.5 }}>
-                      <Stack
-                        direction="row"
-                        style={{ justifyContent: "space-between", alignItems: "center" }}
-                        sx={{ mb: 3 }}
-                      >
-                        <Box
-                          sx={{
-                            width: 60,
-                            height: 60,
-                            display: "grid",
-                            placeItems: "center",
-                            borderRadius: "18px",
-                            backgroundColor: "#dbeafe",
-                            color: primary,
-                            "& svg": { fontSize: 31 },
-                          }}
-                        >
-                          {step.icon}
-                        </Box>
+          <Grid container spacing={3}>
+            {audiences.map((audience) => (
+              <Grid key={audience.title} size={{ xs: 12, md: 4 }}>
+                <Card
+                  elevation={0}
+                  sx={{
+                    height: "100%",
+                    bgcolor: "#fff",
+                    border: "1px solid #e7edf5",
+                    borderRadius: 3.5,
+                    textAlign: "center",
+                  }}
+                >
+                  <CardContent sx={{ p: 3.5 }}>
+                    <Box
+                      sx={{
+                        width: 62,
+                        height: 62,
+                        borderRadius: 3,
+                        mx: "auto",
+                        mb: 2.5,
+                        bgcolor: lightBlue,
+                        color: primary,
+                        display: "grid",
+                        placeItems: "center",
+                        "& svg": { fontSize: 32 },
+                      }}
+                    >
+                      {audience.icon}
+                    </Box>
 
-                        <Typography
-                          sx={{
-                            fontWeight: 950,
-                            fontSize: "2.5rem",
-                            letterSpacing: "-2px",
-                            color: "#dbeafe",
-                          }}
-                        >
-                          {step.number}
-                        </Typography>
-                      </Stack>
+                    <Typography
+                      sx={{ fontWeight: 900, fontSize: 18, mb: 1.2 }}
+                    >
+                      {audience.title}
+                    </Typography>
 
-                      <Typography
-                        sx={{
-                          fontWeight: 850,
-                          color: navy,
-                          fontSize: "1.12rem",
-                          mb: 1.5,
-                        }}
-                      >
-                        {step.title}
-                      </Typography>
+                    <Typography
+                      sx={{ color: muted, fontSize: 14, lineHeight: 1.8 }}
+                    >
+                      {audience.description}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+      </Box>
 
-                      <Typography
-                        sx={{
-                          color: muted,
-                          lineHeight: 1.9,
-                          fontSize: ".92rem",
-                        }}
-                      >
-                        {step.description}
-                      </Typography>
-
-                      {index < 2 && (
-                        <Typography
-                          sx={{
-                            mt: 3,
-                            color: primary,
-                            fontWeight: 850,
-                            fontSize: ".75rem",
-                            letterSpacing: 1,
-                          }}
-                        >
-                          NEXT STEP →
-                        </Typography>
-                      )}
-                    </CardContent>
-                  </Card>
-                </Grid>
-              ))}
-            </Grid>
-          </Container>
-        </Box>
-
-        {/* AUDIENCE */}
-        <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
-          <Container maxWidth="lg">
-            <SectionTitle
-              label="WHO CAN USE EXAMGUARD?"
-              title="Designed for Examination Participants"
-              description="ExamGuard brings together the people and activities involved in organizing and taking online examinations."
-            />
-
-            <Grid container spacing={3}>
-              {audiences.map((item) => (
-                <Grid key={item.title} size={{ xs: 12, md: 4 }}>
-                  <Card
-                    elevation={0}
-                    sx={{
-                      height: "100%",
-                      p: 2,
-                      border: "1px solid #e4eaf4",
-                      borderRadius: 4,
-                      ...cardHover,
-                    }}
-                  >
-                    <CardContent sx={{ p: 2.5 }}>
-                      <Box
-                        sx={{
-                          width: 64,
-                          height: 64,
-                          display: "grid",
-                          placeItems: "center",
-                          borderRadius: "18px",
-                          background:
-                            "linear-gradient(135deg,#dbeafe,#eff6ff)",
-                          color: primary,
-                          mb: 3,
-                          "& svg": { fontSize: 34 },
-                        }}
-                      >
-                        {item.icon}
-                      </Box>
-
-                      <Typography
-                        sx={{
-                          fontWeight: 850,
-                          color: navy,
-                          fontSize: "1.12rem",
-                          mb: 1.5,
-                        }}
-                      >
-                        {item.title}
-                      </Typography>
-
-                      <Typography sx={{ color: muted, lineHeight: 1.9 }}>
-                        {item.description}
-                      </Typography>
-                    </CardContent>
-                  </Card>
-                </Grid>
-              ))}
-            </Grid>
-          </Container>
-        </Box>
-
-        {/* BENEFITS */}
-        <Box
-          component="section"
-          sx={{
-            py: { xs: 8, md: 12 },
-            background:
-              "radial-gradient(circle at 10% 10%,rgba(59,130,246,.2),transparent 30%),linear-gradient(135deg,#101c35,#173e80)",
-          }}
-        >
-          <Container maxWidth="lg">
-            <Grid container spacing={6} style={{ alignItems: "center" }}>
-              <Grid size={{ xs: 12, md: 5 }}>
-                <Typography sx={{ ...eyebrow, color: "#93c5fd" }}>
-                  WHY EXAMGUARD?
+      {/* Proctoring information */}
+      <Box sx={{ py: { xs: 8, md: 10 } }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              p: { xs: 3, md: 5 },
+              borderRadius: 4,
+              border: "1px solid #dbeafe",
+              background:
+                "linear-gradient(120deg, #eff6ff 0%, #f8fbff 60%, #ffffff 100%)",
+            }}
+          >
+            <Grid container spacing={4} style={{ alignItems: "center" }}>
+              <Grid size={{ xs: 12, md: 7 }}>
+                <Typography
+                  sx={{
+                    color: primary,
+                    fontSize: 12,
+                    fontWeight: 900,
+                    letterSpacing: 1.3,
+                    mb: 1.5,
+                  }}
+                >
+                  SUPPORTED ONLINE PROCTORING
                 </Typography>
 
                 <Typography
                   component="h2"
                   sx={{
-                    color: "#ffffff",
-                    fontWeight: 950,
-                    fontSize: { xs: "2.2rem", md: "3rem" },
-                    letterSpacing: "-1.7px",
-                    lineHeight: 1.18,
-                    mt: 2,
+                    color: navy,
+                    fontWeight: 900,
+                    fontSize: { xs: 27, md: 36 },
+                    lineHeight: 1.2,
+                    mb: 2,
                   }}
                 >
-                  Everything Organized. One Platform.
+                  Additional monitoring for supported examinations.
                 </Typography>
 
                 <Typography
-                  sx={{ color: "#cbd5e1", lineHeight: 1.95, mt: 2 }}
-                >
-                  Bring important examination activities together through
-                  one structured digital environment.
-                </Typography>
-
-                <Box
                   sx={{
-                    mt: 4,
-                    p: 2.5,
-                    borderRadius: 3,
-                    border: "1px solid rgba(255,255,255,.15)",
-                    backgroundColor: "rgba(255,255,255,.07)",
+                    color: muted,
+                    fontSize: 15,
+                    lineHeight: 1.8,
+                    maxWidth: 650,
                   }}
                 >
-                  <Stack direction="row" spacing={1.5} style={{ alignItems: "center" }}>
-                    <VerifiedUserRoundedIcon
-                      sx={{ color: "#93c5fd", fontSize: 32 }}
+                  ExamGuard supports webcam monitoring and screen sharing
+                  or recording where enabled for an examination. These
+                  features require the relevant participant permissions and
+                  consent.
+                </Typography>
+              </Grid>
+
+              <Grid size={{ xs: 12, md: 5 }}>
+                <Stack spacing={2}>
+                  <Stack
+                    direction="row"
+                    style={{ alignItems: "center" }}
+                    spacing={2}
+                    sx={{
+                      bgcolor: "#fff",
+                      borderRadius: 2.5,
+                      p: 2,
+                      border: "1px solid #e2e8f0",
+                    }}
+                  >
+                    <VideocamRoundedIcon
+                      sx={{ color: primary, fontSize: 30 }}
                     />
                     <Box>
-                      <Typography sx={{ color: "#ffffff", fontWeight: 850 }}>
-                        One Connected Platform
+                      <Typography sx={{ fontWeight: 800, fontSize: 14 }}>
+                        Webcam Monitoring
                       </Typography>
-                      <Typography
-                        sx={{ color: "#cbd5e1", fontSize: ".82rem" }}
-                      >
-                        Examination activities in one place.
+                      <Typography sx={{ color: muted, fontSize: 12 }}>
+                        When enabled and consented to
                       </Typography>
                     </Box>
                   </Stack>
-                </Box>
-              </Grid>
 
-              <Grid size={{ xs: 12, md: 7 }}>
-                <Stack spacing={2.5}>
-                  {benefits.map((benefit) => (
-                    <Stack
-                      key={benefit}
-                      direction="row"
-                      spacing={2}
-                      style={{ alignItems: "flex-start" }}
-                    >
-                      <Box
-                        sx={{
-                          width: 34,
-                          height: 34,
-                          borderRadius: 2,
-                          display: "grid",
-                          placeItems: "center",
-                          backgroundColor: "rgba(96,165,250,.16)",
-                          color: "#60a5fa",
-                          flexShrink: 0,
-                        }}
-                      >
-                        <CheckCircleRoundedIcon sx={{ fontSize: 20 }} />
-                      </Box>
-
-                      <Typography
-                        sx={{
-                          color: "#f1f5f9",
-                          lineHeight: 1.8,
-                          fontWeight: 650,
-                          pt: 0.5,
-                        }}
-                      >
-                        {benefit}
+                  <Stack
+                    direction="row"
+                    style={{ alignItems: "center" }}
+                    spacing={2}
+                    sx={{
+                      bgcolor: "#fff",
+                      borderRadius: 2.5,
+                      p: 2,
+                      border: "1px solid #e2e8f0",
+                    }}
+                  >
+                    <ScreenShareRoundedIcon
+                      sx={{ color: primary, fontSize: 30 }}
+                    />
+                    <Box>
+                      <Typography sx={{ fontWeight: 800, fontSize: 14 }}>
+                        Screen Sharing & Recording
                       </Typography>
-                    </Stack>
-                  ))}
+                      <Typography sx={{ color: muted, fontSize: 12 }}>
+                        For supported exams with permission
+                      </Typography>
+                    </Box>
+                  </Stack>
                 </Stack>
               </Grid>
             </Grid>
-          </Container>
-        </Box>
-
-        {/* FAQ */}
-        <Box
-          component="section"
-          id="faq"
-          sx={{
-            py: { xs: 8, md: 12 },
-            backgroundColor: "#f7faff",
-          }}
-        >
-          <Container maxWidth="md">
-            <SectionTitle
-              label="FREQUENTLY ASKED QUESTIONS"
-              title="Common Questions About ExamGuard"
-              description="Find answers to common questions about ExamGuard's online examination management and proctoring capabilities."
-            />
-
-            {faqs.map((faq, index) => (
-              <Accordion
-                key={faq.question}
-                disableGutters
-                elevation={0}
-                sx={{
-                  mb: 1.5,
-                  border: "1px solid #e4eaf4",
-                  borderRadius: "14px !important",
-                  overflow: "hidden",
-                  backgroundColor: "#ffffff",
-                  "&:before": { display: "none" },
-                  transition: ".2s ease",
-                  "&.Mui-expanded": {
-                    borderColor: "#93c5fd",
-                    boxShadow: "0 12px 28px rgba(37,99,235,.08)",
-                  },
-                }}
-              >
-                <AccordionSummary
-                  expandIcon={
-                    <ExpandMoreRoundedIcon
-                      sx={{ color: primary, fontSize: 25 }}
-                    />
-                  }
-                  sx={{ px: 3, py: 1.3 }}
-                >
-                  <Typography
-                    sx={{
-                      fontWeight: 800,
-                      color: navy,
-                      fontSize: { xs: ".9rem", md: "1rem" },
-                    }}
-                  >
-                    {String(index + 1).padStart(2, "0")}. {faq.question}
-                  </Typography>
-                </AccordionSummary>
-
-                <AccordionDetails sx={{ px: 3, pb: 3, pt: 0 }}>
-                  <Typography sx={{ color: muted, lineHeight: 1.95 }}>
-                    {faq.answer}
-                  </Typography>
-                </AccordionDetails>
-              </Accordion>
-            ))}
-          </Container>
-        </Box>
-
-        {/* CTA */}
-        <Box
-          component="section"
-          sx={{
-            py: { xs: 9, md: 12 },
-            background:
-              "radial-gradient(circle at 90% 10%,rgba(147,197,253,.3),transparent 30%),linear-gradient(135deg,#2563eb,#173e80)",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
-          <Box
-            sx={{
-              position: "absolute",
-              width: 350,
-              height: 350,
-              borderRadius: "50%",
-              border: "1px solid rgba(255,255,255,.15)",
-              top: -180,
-              right: -50,
-            }}
-          />
-
-          <Box
-            sx={{
-              position: "absolute",
-              width: 220,
-              height: 220,
-              borderRadius: "50%",
-              border: "1px solid rgba(255,255,255,.12)",
-              bottom: -130,
-              left: -40,
-            }}
-          />
-
-          <Container maxWidth="md" sx={{ position: "relative" }}>
-            <Stack spacing={3} style={{ alignItems: "center" }} sx={{ textAlign: "center" }}>
-              <Box
-                sx={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 1,
-                  px: 2,
-                  py: 0.8,
-                  borderRadius: 20,
-                  border: "1px solid rgba(255,255,255,.25)",
-                  backgroundColor: "rgba(255,255,255,.1)",
-                  color: "#ffffff",
-                }}
-              >
-                <AutoAwesomeRoundedIcon sx={{ fontSize: 17 }} />
-                <Typography
-                  sx={{
-                    fontSize: ".72rem",
-                    fontWeight: 850,
-                    letterSpacing: 1.5,
-                  }}
-                >
-                  GET STARTED WITH EXAMGUARD
-                </Typography>
-              </Box>
-
-              <Typography
-                component="h2"
-                sx={{
-                  color: "#ffffff",
-                  fontWeight: 950,
-                  fontSize: { xs: "2.1rem", md: "3.2rem" },
-                  letterSpacing: "-1.8px",
-                  lineHeight: 1.2,
-                }}
-              >
-                Ready to Simplify Your Online Examinations?
-              </Typography>
-
-              <Typography
-                sx={{
-                  color: "#dbeafe",
-                  lineHeight: 1.9,
-                  maxWidth: 600,
-                }}
-              >
-                Bring examination management, student access, results, and
-                online monitoring together with ExamGuard.
-              </Typography>
-
-              <Button
-                component={Link}
-                to="/login"
-                variant="contained"
-                size="large"
-                endIcon={<ArrowForwardRoundedIcon />}
-                sx={{
-                  mt: 1,
-                  px: 4,
-                  py: 1.7,
-                  borderRadius: "13px",
-                  backgroundColor: "#ffffff",
-                  color: "#1746a2",
-                  fontWeight: 900,
-                  textTransform: "none",
-                  boxShadow: "0 10px 25px rgba(15,23,42,.15)",
-                  "&:hover": {
-                    backgroundColor: "#eff6ff",
-                    transform: "translateY(-3px)",
-                  },
-                }}
-              >
-                Login to ExamGuard
-              </Button>
-            </Stack>
-          </Container>
-        </Box>
+          </Box>
+        </Container>
       </Box>
 
-      {/* FOOTER */}
+      {/* Call to action */}
       <Box
-        component="footer"
         sx={{
-          backgroundColor: "#091326",
-          color: "#ffffff",
-          pt: 8,
+          py: { xs: 8, md: 10 },
+          bgcolor: navy,
+          color: "#fff",
+          textAlign: "center",
+        }}
+      >
+        <Container maxWidth="md">
+          <Typography
+            sx={{
+              color: "#93c5fd",
+              fontSize: 12,
+              fontWeight: 900,
+              letterSpacing: 1.5,
+              mb: 2,
+            }}
+          >
+            GET STARTED WITH EXAMGUARD
+          </Typography>
+
+          <Typography
+            component="h2"
+            sx={{
+              fontSize: { xs: 30, md: 43 },
+              lineHeight: 1.2,
+              fontWeight: 900,
+              letterSpacing: -1,
+              mb: 2,
+            }}
+          >
+            Make Online Examinations More Organized.
+          </Typography>
+
+          <Typography
+            sx={{
+              color: "#cbd5e1",
+              fontSize: 16,
+              lineHeight: 1.8,
+              maxWidth: 650,
+              mx: "auto",
+              mb: 4,
+            }}
+          >
+            Bring examination management, student access, results, and
+            supported monitoring features together with ExamGuard.
+          </Typography>
+
+          <Button
+            component={Link}
+            to="/login"
+            variant="contained"
+            size="large"
+            endIcon={<ArrowForwardRoundedIcon />}
+            sx={{
+              px: 4,
+              py: 1.6,
+              borderRadius: 2.5,
+              bgcolor: "#fff",
+              color: primary,
+              fontWeight: 900,
+              textTransform: "none",
+              "&:hover": {
+                bgcolor: "#dbeafe",
+              },
+            }}
+          >
+            Login to ExamGuard
+          </Button>
+        </Container>
+      </Box>
+
+      {/* Footer */}
+      <Box
+        id="contact"
+        sx={{
+          bgcolor: "#0b1428",
+          color: "#fff",
+          pt: 6,
           pb: 3,
+          scrollMarginTop: 90,
         }}
       >
         <Container maxWidth="lg">
-          <Grid container spacing={5}>
+          <Grid container spacing={5} sx={{ mb: 5 }}>
             <Grid size={{ xs: 12, md: 5 }}>
-              <Stack
-                direction="row"
-                spacing={1.3}
-                style={{ alignItems: "center" }}
-                sx={{ mb: 2.5 }}
-              >
+              <Stack direction="row" spacing={1.2} style={{ alignItems: "center" }} sx={{ mb: 2 }}>
                 <Box
                   sx={{
-                    width: 43,
-                    height: 43,
-                    borderRadius: 2.5,
-                    background: "linear-gradient(135deg,#2563eb,#38bdf8)",
+                    width: 38,
+                    height: 38,
+                    bgcolor: primary,
+                    borderRadius: 2,
                     display: "grid",
                     placeItems: "center",
                   }}
                 >
                   <SecurityRoundedIcon />
                 </Box>
-
-                <Typography
-                  sx={{
-                    fontWeight: 950,
-                    fontSize: "1.5rem",
-                    letterSpacing: "-1px",
-                  }}
-                >
+                <Typography sx={{ fontSize: 22, fontWeight: 900 }}>
                   ExamGuard
                 </Typography>
               </Stack>
@@ -1713,106 +1282,101 @@ function HomePage() {
               <Typography
                 sx={{
                   color: "#94a3b8",
-                  lineHeight: 1.95,
-                  maxWidth: 430,
-                  fontSize: ".92rem",
+                  fontSize: 14,
+                  lineHeight: 1.9,
+                  maxWidth: 390,
                 }}
               >
-                ExamGuard is an online examination management platform for
-                organizing exams, managing questions, reviewing results,
-                and supporting online exam monitoring.
+                A platform for organizing online examinations, managing
+                assessments, reviewing results, and supporting online
+                proctoring.
               </Typography>
             </Grid>
 
             <Grid size={{ xs: 6, md: 3 }}>
-              <Typography sx={{ fontWeight: 850, mb: 2.5 }}>
+              <Typography sx={{ fontWeight: 900, mb: 2 }}>
                 Quick Links
               </Typography>
 
-              <Stack spacing={1.8}>
+              <Stack spacing={1.5}>
                 {[
-                  { label: "Home", href: "#top" },
-                  { label: "Features", href: "#features" },
-                  { label: "How It Works", href: "#how-it-works" },
-                  { label: "FAQs", href: "#faq" },
-                ].map((item) => (
-                  <Box
-                    key={item.label}
+                  ["Home", "#top"],
+                  ["Features", "#features"],
+                  ["About", "#about"],
+                  ["How It Works", "#how-it-works"],
+                ].map(([label, href]) => (
+                  <Typography
+                    key={label}
                     component="a"
-                    href={item.href}
+                    href={href}
                     sx={{
                       color: "#94a3b8",
+                      fontSize: 13,
                       textDecoration: "none",
-                      fontSize: ".9rem",
-                      transition: ".2s",
-                      "&:hover": {
-                        color: "#60a5fa",
-                        pl: 0.5,
-                      },
+                      "&:hover": { color: "#fff" },
                     }}
                   >
-                    {item.label}
-                  </Box>
+                    {label}
+                  </Typography>
                 ))}
               </Stack>
             </Grid>
 
-            <Grid size={{ xs: 12, md: 4 }}>
-              <Typography sx={{ fontWeight: 850, mb: 2.5 }}>
-                Contact
+            <Grid size={{ xs: 6, md: 4 }}>
+              <Typography sx={{ fontWeight: 900, mb: 2 }}>
+                Contact Us
               </Typography>
 
               <Typography
-                variant="body2"
-                sx={{ color: "#94a3b8", mb: 1.5 }}
-              >
-                Have a question about ExamGuard?
-              </Typography>
-
-              <Box
                 component="a"
                 href="mailto:shubhammalvi002@gmail.com"
                 sx={{
-                  color: "#93c5fd",
+                  color: "#94a3b8",
+                  fontSize: 13,
                   textDecoration: "none",
-                  fontWeight: 750,
                   overflowWrap: "anywhere",
-                  "&:hover": { textDecoration: "underline" },
+                  "&:hover": { color: "#fff" },
                 }}
               >
                 shubhammalvi002@gmail.com
+              </Typography>
+
+              <Box sx={{ mt: 2 }}>
+                <Button
+                  component={Link}
+                  to="/login"
+                  variant="outlined"
+                  size="small"
+                  sx={{
+                    borderColor: "#475569",
+                    color: "#fff",
+                    textTransform: "none",
+                    "&:hover": {
+                      borderColor: "#93c5fd",
+                      bgcolor: "rgba(255,255,255,0.06)",
+                    },
+                  }}
+                >
+                  Login
+                </Button>
               </Box>
             </Grid>
           </Grid>
 
-          <Divider
-            sx={{
-              borderColor: "rgba(255,255,255,.12)",
-              my: 5,
-            }}
-          />
+          <Divider sx={{ borderColor: "#26344b", mb: 3 }} />
 
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            style={{ justifyContent: "space-between" ,  alignItems: "center" }}
-            spacing={1.5}
+            style={{ justifyContent: "space-between" }}
+    sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" } }}
+            spacing={1}
           >
-            <Typography
-              variant="body2"
-              sx={{ color: "#94a3b8", textAlign: "center" }}
-            >
+            <Typography sx={{ color: "#64748b", fontSize: 12 }}>
               © {new Date().getFullYear()} ExamGuard. All rights reserved.
             </Typography>
 
-            <Typography
-              variant="body2"
-              sx={{
-                color: "#64748b",
-                fontWeight: 650,
-                letterSpacing: ".5px",
-              }}
-            >
-              Smarter Online Examinations.
+            <Typography sx={{ color: "#64748b", fontSize: 12 }}>
+              Secure Online Examination Platform
             </Typography>
           </Stack>
         </Container>
@@ -1820,9 +1384,6 @@ function HomePage() {
     </Box>
   );
 }
-
-export default HomePage;
-
 
 
 
